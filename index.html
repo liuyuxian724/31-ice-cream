@@ -15,7 +15,13 @@
         rel="stylesheet">
     <style>
         html {
-            font-size: 17px;
+            font-size: 15px;
+        }
+
+        @media (min-width: 768px) {
+            html {
+                font-size: 17px;
+            }
         }
 
         body {
@@ -23,6 +29,7 @@
             background-color: #FFF7FA;
             color: #2D2638;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         .scoop-ball {
@@ -54,56 +61,58 @@
 
     <!-- 頂部品牌與檔期活動列 -->
     <header class="bg-white border-b border-pink-100 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
             <!-- 第一列：Logo 與台北大巨蛋 B2 門市資訊 -->
-            <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
-                <div class="flex items-center gap-3.5">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-2.5">
+                <div class="flex items-start sm:items-center gap-3 min-w-0">
                     <div
-                        class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EE2A7B] to-[#FF6CAB] flex items-center justify-center text-white font-black text-2xl shadow-md shrink-0">
+                        class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#EE2A7B] to-[#FF6CAB] flex items-center justify-center text-white font-black text-xl sm:text-2xl shadow-md shrink-0">
                         31
                     </div>
-                    <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0054A6]">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-[#0054A6] leading-tight">
                                 Baskin-Robbins <span class="text-[#EE2A7B]">31冰淇淋</span>
                             </h1>
-                            <span class="text-sm font-bold px-3 py-0.5 rounded-full bg-pink-100 text-[#EE2A7B]">台北大巨蛋 B2
-                                店</span>
+                            <span
+                                class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-pink-100 text-[#EE2A7B] shrink-0">台北大巨蛋
+                                B2 店</span>
                             <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
-                                class="inline-flex items-center gap-1.5 text-sm font-bold px-3 py-0.5 rounded-full bg-blue-50 text-[#0054A6] hover:bg-blue-100 border border-blue-200 transition">
+                                class="inline-flex items-center gap-1 text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-[#0054A6] hover:bg-blue-100 border border-blue-200 transition shrink-0">
                                 <span>31 台灣官網完整口味</span>
                                 <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                         </div>
-                        <p class="text-sm text-gray-600 flex items-center gap-1.5 mt-1">
-                            <i data-lucide="map-pin" class="w-4 h-4 text-[#EE2A7B] shrink-0"></i>
-                            <span>遠東 Garden City 地下二樓商場</span>
+                        <p class="text-xs sm:text-sm text-gray-600 flex items-center gap-1 mt-1">
+                            <i data-lucide="map-pin" class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#EE2A7B] shrink-0"></i>
+                            <span class="truncate">遠東 Garden City 地下二樓商場</span>
                         </p>
                     </div>
                 </div>
 
                 <!-- 門市營業時間徽章 -->
                 <div
-                    class="flex items-center gap-2 bg-pink-50 border border-pink-200 px-4 py-2 rounded-2xl text-sm font-bold text-gray-800">
-                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                    <span>日～四 11:00～21:30 ｜ 五、六 11:00～22:00</span>
+                    class="flex items-center gap-2 bg-pink-50 border border-pink-200 px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl text-xs sm:text-sm font-bold text-gray-800 self-start md:self-auto max-w-full">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                    <span class="leading-snug">日～四 11:00～21:30 ｜ 五、六 11:00～22:00</span>
                 </div>
             </div>
 
             <!-- 第二列：檔期活動引擎 -->
             <div
-                class="py-3 border-t border-pink-50 flex flex-wrap items-center justify-between gap-2.5 bg-gradient-to-r from-blue-50/80 via-pink-50/80 to-blue-50/80 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-                <div class="flex items-center gap-2 text-sm sm:text-base font-bold text-[#0054A6]">
+                class="py-2.5 border-t border-pink-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 bg-gradient-to-r from-blue-50/80 via-pink-50/80 to-blue-50/80 -mx-3.5 px-3.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+                <div class="flex items-start sm:items-center gap-2 text-xs sm:text-sm font-bold text-[#0054A6] min-w-0">
                     <span
-                        class="bg-[#0054A6] text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md flex items-center gap-1 shrink-0">
-                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 檔期活動
+                        class="bg-[#0054A6] text-white text-xs px-2 py-0.5 rounded-md flex items-center gap-1 shrink-0 mt-0.5 sm:mt-0">
+                        <i data-lucide="sparkles" class="w-3 h-3"></i> 檔期活動
                     </span>
-                    <span id="promo-banner-text">🎃 小貪吃鬼節（11.16～1.3）：迷你三球 $150，每多加 1 球 +$25（最多 10 球；脆皮最多 5 球）</span>
+                    <span id="promo-banner-text" class="leading-snug break-words">🎃 小貪吃鬼節（11.16～1.3）：迷你三球 $150，每多加 1 球
+                        +$25（最多 10 球；脆皮最多 5 球）</span>
                 </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <label for="promo-selector" class="text-sm text-gray-700 font-semibold">切換活動規則：</label>
+                <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-2 shrink-0">
+                    <label for="promo-selector" class="text-xs sm:text-sm text-gray-700 font-semibold">切換活動規則：</label>
                     <select id="promo-selector"
-                        class="text-sm bg-white border border-blue-200 text-[#0054A6] font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#EE2A7B]">
+                        class="w-full sm:w-auto max-w-full text-xs sm:text-sm bg-white border border-blue-200 text-[#0054A6] font-bold rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#EE2A7B]">
                         <option value="GLUTTON_FEST" selected>小貪吃鬼節（11.16～1.3）：迷你三球每加1球 +$25（最多10球／脆皮上限5球）</option>
                         <option value="NONE">無活動（常態原價）</option>
                     </select>
@@ -113,86 +122,105 @@
     </header>
 
     <!-- 主內容區：左側點餐區 + 右側購物車與乾冰/提袋結帳 -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <main
+        class="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 lg:px-8 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
 
         <!-- 左側：商品模式切換與客製化區 (佔 8 欄) -->
-        <div class="lg:col-span-8 space-y-6">
+        <div class="lg:col-span-8 space-y-5 sm:space-y-6 min-w-0">
 
             <!-- 模式分頁列：單點 / 外帶組合 / 外帶桶裝 / 冰淇淋蛋糕 -->
             <div
-                class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 bg-white p-2 rounded-3xl shadow-sm border border-pink-100">
+                class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-white p-2 rounded-3xl shadow-sm border border-pink-100">
                 <button type="button" onclick="switchOrderMode('SINGLE')" id="mode-btn-SINGLE"
-                    class="mode-tab py-3 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-[#EE2A7B] text-white shadow-xs">
+                    class="mode-tab py-2.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-[#EE2A7B] text-white shadow-xs">
                     <i data-lucide="ice-cream-cone" class="w-4 h-4 shrink-0"></i>
-                    <span>單點杯裝/甜筒</span>
+                    <span class="truncate">單點杯裝/甜筒</span>
                 </button>
                 <button type="button" onclick="switchOrderMode('COMBO')" id="mode-btn-COMBO"
-                    class="mode-tab py-3 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-pink-50/60 text-gray-700 hover:bg-pink-100">
+                    class="mode-tab py-2.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-pink-50/60 text-gray-700 hover:bg-pink-100">
                     <i data-lucide="package" class="w-4 h-4 shrink-0"></i>
-                    <span>外帶組合禮盒</span>
+                    <span class="truncate">外帶組合禮盒</span>
                 </button>
                 <button type="button" onclick="switchOrderMode('TUB')" id="mode-btn-TUB"
-                    class="mode-tab py-3 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-pink-50/60 text-gray-700 hover:bg-pink-100">
+                    class="mode-tab py-2.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-pink-50/60 text-gray-700 hover:bg-pink-100">
                     <i data-lucide="cup-soda" class="w-4 h-4 shrink-0"></i>
-                    <span>外帶桶裝</span>
+                    <span class="truncate">外帶桶裝</span>
                 </button>
                 <button type="button" onclick="switchOrderMode('CAKE')" id="mode-btn-CAKE"
-                    class="mode-tab py-3 px-3 rounded-2xl font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2 bg-pink-50/60 text-gray-700 hover:bg-pink-100">
+                    class="mode-tab py-2.5 px-2.5 rounded-2xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-pink-50/60 text-gray-700 hover:bg-pink-100">
                     <i data-lucide="cake" class="w-4 h-4 shrink-0"></i>
-                    <span>冰淇淋蛋糕</span>
+                    <span class="truncate">冰淇淋蛋糕</span>
                 </button>
             </div>
 
             <!-- ==================== 模式 A：單點 / 外帶組合 / 外帶桶裝 ==================== -->
-            <div id="icecream-builder-area" class="space-y-6">
+            <div id="icecream-builder-area" class="space-y-5 sm:space-y-6">
 
                 <!-- 步驟 1：選擇規格 -->
-                <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-3">
+                <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-pink-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span
-                                class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">1</span>
-                            <h2 id="step1-title" class="text-xl font-extrabold text-gray-800">選擇規格與球數</h2>
+                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-sm sm:text-base flex items-center justify-center shrink-0">1</span>
+                            <h2 id="step1-title" class="text-lg sm:text-xl font-extrabold text-gray-800">選擇規格與球數</h2>
                         </div>
-                        <span id="step1-subtitle" class="text-sm text-gray-500 font-medium">單點杯裝 / 甜筒基礎價格</span>
+                        <span id="step1-subtitle" class="text-xs sm:text-sm text-gray-500 font-medium">單點杯裝 /
+                            甜筒基礎價格</span>
                     </div>
 
-                    <div id="size-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+                    <!-- 組合裝球型切換列（標準球 / 兒童球，僅外帶組合模式顯示） -->
+                    <div id="combo-scoop-type-bar"
+                        class="hidden mb-4 bg-pink-50/70 border border-pink-100 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs sm:text-sm font-extrabold text-gray-700 px-1">組合球型規格：</span>
+                        <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
+                            <button type="button" id="combo-type-STANDARD" onclick="setComboScoopType('STANDARD')"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#0054A6] text-white">
+                                標準球組合
+                            </button>
+                            <button type="button" id="combo-type-KIDS" onclick="setComboScoopType('KIDS')"
+                                class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white text-gray-700 border border-pink-200 hover:bg-pink-100/60">
+                                兒童球組合
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="size-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
                         <!-- JS 動態生成規格卡片 -->
                     </div>
 
                     <!-- 外帶包裝與乾冰/提袋提醒條（針對外帶組合與桶裝） -->
                     <div id="packaging-info-banner"
-                        class="hidden mt-4 bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3 text-sm text-[#0054A6] font-semibold flex items-start gap-2.5">
-                        <i data-lucide="info" class="w-5 h-5 shrink-0 mt-0.5 text-[#0054A6]"></i>
-                        <span id="packaging-info-text"></span>
+                        class="hidden mt-4 bg-blue-50 border border-blue-200 rounded-2xl px-3.5 py-3 text-xs sm:text-sm text-[#0054A6] font-semibold flex items-start gap-2.5">
+                        <i data-lucide="info" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0 mt-0.5 text-[#0054A6]"></i>
+                        <span id="packaging-info-text" class="leading-relaxed"></span>
                     </div>
 
                     <!-- 小貪吃鬼節加球控制區（僅單點迷你三球＋小貪吃鬼節顯示） -->
                     <div id="glutton-extra-box"
                         class="hidden mt-4 bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200 rounded-2xl p-4 space-y-2">
                         <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
+                            <div class="min-w-0">
                                 <div class="text-sm sm:text-base font-extrabold text-[#EE2A7B]">
                                     小貪吃鬼節加球（活動期間 11.16～1.3）
                                 </div>
-                                <div id="glutton-limit-text" class="text-sm text-gray-700 mt-0.5">
+                                <div id="glutton-limit-text" class="text-xs sm:text-sm text-gray-700 mt-0.5">
                                     以「迷你三球 $150」為基礎，每多加 1 球 +$25（最多可加至 10 球；脆皮最多 5 球）
                                 </div>
                             </div>
                             <div
-                                class="flex items-center gap-3 bg-white border border-pink-200 rounded-2xl px-3 py-1.5 shadow-2xs">
+                                class="flex items-center gap-2.5 bg-white border border-pink-200 rounded-2xl px-2.5 py-1.5 shadow-2xs shrink-0">
                                 <button type="button" onclick="changeExtraScoops(-1)"
                                     class="w-8 h-8 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#EE2A7B] font-black text-lg flex items-center justify-center transition">-</button>
-                                <div class="text-center min-w-[96px]">
+                                <div class="text-center min-w-[88px]">
                                     <div class="text-xs text-gray-500 font-bold">加購球數</div>
-                                    <div id="extra-scoops-count" class="text-base font-black text-gray-800">+0 球</div>
+                                    <div id="extra-scoops-count" class="text-sm sm:text-base font-black text-gray-800">
+                                        +0 球</div>
                                 </div>
                                 <button type="button" id="add-extra-scoop-btn" onclick="changeExtraScoops(1)"
                                     class="w-8 h-8 rounded-xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-black text-lg flex items-center justify-center transition">+</button>
                             </div>
                         </div>
-                        <div class="text-xs sm:text-sm font-semibold text-[#0054A6]">
+                        <div class="text-xs font-semibold text-[#0054A6]">
                             加球計算公式：迷你三球 $150 ＋ 加購球數 × $25 ＋ 容器加價（紙杯上限 10 球／脆皮上限 5 球）
                         </div>
                     </div>
@@ -200,113 +228,117 @@
 
                 <!-- 步驟 2：選擇容器（僅單點杯裝/甜筒顯示） -->
                 <section id="step2-container-section"
-                    class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                        <div class="flex items-center gap-3">
+                    class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-pink-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2.5">
                             <span
-                                class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">2</span>
-                            <h2 class="text-xl font-extrabold text-gray-800">選擇容器</h2>
+                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-sm sm:text-base flex items-center justify-center shrink-0">2</span>
+                            <h2 class="text-lg sm:text-xl font-extrabold text-gray-800">選擇容器</h2>
                         </div>
-                        <span class="text-sm font-semibold text-[#0054A6] bg-blue-50 px-3 py-1 rounded-full">
-                            小甜筒僅適用單球與雙球規格；脆皮全規格皆可加購（上限 5 球）
+                        <span
+                            class="text-xs sm:text-sm font-semibold text-[#0054A6] bg-blue-50 px-3 py-1 rounded-full self-start sm:self-auto">
+                            小甜筒僅適用單球與雙球；脆皮全規格皆可加購（上限 5 球）
                         </span>
                     </div>
 
-                    <div id="container-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                    <div id="container-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                         <!-- JS 動態生成 6 種容器卡片 -->
                     </div>
                 </section>
 
                 <!-- 步驟 3（或外帶模式的步驟 2）：挑選口味 -->
-                <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100">
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <div class="flex items-center gap-3">
+                <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-pink-100">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
                             <span id="flavor-step-badge"
-                                class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">3</span>
-                            <div>
-                                <h2 class="text-xl font-extrabold text-gray-800">挑選冰淇淋口味</h2>
-                                <p id="flavor-step-hint" class="text-sm text-gray-600 mt-0.5">
+                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-sm sm:text-base flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">3</span>
+                            <div class="min-w-0">
+                                <h2 class="text-lg sm:text-xl font-extrabold text-gray-800">挑選冰淇淋口味</h2>
+                                <p id="flavor-step-hint" class="text-xs sm:text-sm text-gray-600 mt-0.5">
                                     點擊口味填入下方球位；也可點「詳細介紹」查看口感與食材說明</p>
                             </div>
                         </div>
-                        <div class="flex items-center gap-2.5">
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
                             <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
-                                class="text-sm text-[#0054A6] hover:underline flex items-center gap-1.5 font-bold px-3 py-2 rounded-xl bg-blue-50">
+                                class="text-xs sm:text-sm text-[#0054A6] hover:underline flex items-center gap-1 font-bold px-3 py-1.5 rounded-xl bg-blue-50">
                                 <span>前往官方口味頁</span>
-                                <i data-lucide="external-link" class="w-4 h-4"></i>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                             </a>
                             <button onclick="clearSelectedFlavors()"
-                                class="text-sm text-gray-600 hover:text-[#EE2A7B] flex items-center gap-1.5 font-semibold px-3 py-2 rounded-xl hover:bg-pink-50 transition">
-                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 清空重選
+                                class="text-xs sm:text-sm text-gray-600 hover:text-[#EE2A7B] flex items-center gap-1 font-semibold px-3 py-1.5 rounded-xl hover:bg-pink-50 transition">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> 清空重選
                             </button>
                         </div>
                     </div>
 
                     <!-- 視覺化口味槽位預覽區 -->
                     <div
-                        class="bg-gradient-to-r from-pink-50/90 to-blue-50/70 rounded-2xl p-4 mb-5 border border-pink-100">
+                        class="bg-gradient-to-r from-pink-50/90 to-blue-50/70 rounded-2xl p-3.5 sm:p-4 mb-4 border border-pink-100">
                         <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
                             <span id="slot-guide-label"
-                                class="text-sm font-bold text-gray-700">目前搭配槽位（由下層至上層挖取順序）：</span>
-                            <span id="slot-counter" class="text-sm sm:text-base font-extrabold text-[#EE2A7B]">已選 0 / 3
+                                class="text-xs sm:text-sm font-bold text-gray-700">目前搭配槽位（由下層至上層挖取順序）：</span>
+                            <span id="slot-counter" class="text-xs sm:text-base font-extrabold text-[#EE2A7B]">已選 0 / 3
                                 球</span>
                         </div>
-                        <div id="scoop-slots-container" class="flex flex-wrap items-center gap-3.5">
+                        <div id="scoop-slots-container" class="flex flex-wrap items-center gap-2.5 sm:gap-3.5">
                             <!-- JS 動態生成口味球槽位 -->
                         </div>
                     </div>
 
                     <!-- 官方分類篩選與搜尋 -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                        <div class="flex flex-wrap gap-2" id="category-tabs">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                        <div class="flex flex-wrap gap-1.5 sm:gap-2" id="category-tabs">
                             <button data-cat="ALL"
-                                class="cat-btn active px-3.5 py-2 rounded-full text-sm font-bold bg-[#EE2A7B] text-white transition">全部口味
+                                class="cat-btn active px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#EE2A7B] text-white transition">全部口味
                                 (34)</button>
                             <button data-cat="MONTHLY"
-                                class="cat-btn px-3.5 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">當月推薦
+                                class="cat-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">當月推薦
                                 / NEW</button>
                             <button data-cat="SEASONAL"
-                                class="cat-btn px-3.5 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">季節口味</button>
+                                class="cat-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">季節口味</button>
                             <button data-cat="CLASSIC"
-                                class="cat-btn px-3.5 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">經典口味</button>
+                                class="cat-btn px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">經典口味</button>
                         </div>
-                        <div class="relative w-full sm:w-60">
+                        <div class="relative w-full sm:w-56">
                             <i data-lucide="search"
                                 class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                             <input id="flavor-search" type="text" placeholder="搜尋口味或食材..."
-                                class="w-full pl-10 pr-3.5 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#EE2A7B]" />
+                                class="w-full pl-9 pr-3.5 py-2 text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#EE2A7B]" />
                         </div>
                     </div>
 
                     <!-- 口味清單網格 -->
                     <div id="flavor-grid"
-                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[600px] overflow-y-auto pr-1">
+                        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5 max-h-[560px] overflow-y-auto pr-1">
                         <!-- JS 動態生成口味卡片 -->
                     </div>
 
                     <!-- 加入購物車操作列 -->
-                    <div class="mt-6 pt-5 border-t border-pink-100 flex flex-wrap items-center justify-between gap-4">
+                    <div
+                        class="mt-5 pt-4 border-t border-pink-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
                         <div>
-                            <div class="text-sm text-gray-600 font-medium">目前單品小計</div>
-                            <div class="flex items-baseline gap-2.5">
-                                <span id="current-item-price" class="text-3xl font-black text-[#EE2A7B]">$150</span>
+                            <div class="text-xs sm:text-sm text-gray-600 font-medium">目前單品小計</div>
+                            <div class="flex flex-wrap items-baseline gap-2">
+                                <span id="current-item-price"
+                                    class="text-2xl sm:text-3xl font-black text-[#EE2A7B]">$150</span>
                                 <span id="current-item-breakdown"
-                                    class="text-xs sm:text-sm font-bold bg-pink-100 text-[#EE2A7B] px-2.5 py-0.5 rounded-md hidden"></span>
+                                    class="text-xs font-bold bg-pink-100 text-[#EE2A7B] px-2.5 py-0.5 rounded-md hidden"></span>
                             </div>
                         </div>
 
-                        <div class="flex items-center gap-3.5">
-                            <div class="flex items-center border border-gray-200 rounded-2xl bg-gray-50 px-2.5 py-1.5">
+                        <div class="flex items-center justify-between sm:justify-end gap-3">
+                            <div class="flex items-center border border-gray-200 rounded-2xl bg-gray-50 px-2 py-1">
                                 <button onclick="changeDraftQty(-1)"
                                     class="w-8 h-8 rounded-xl hover:bg-white flex items-center justify-center font-bold text-lg text-gray-700">-</button>
-                                <span id="draft-qty" class="w-9 text-center font-extrabold text-base">1</span>
+                                <span id="draft-qty"
+                                    class="w-8 text-center font-extrabold text-sm sm:text-base">1</span>
                                 <button onclick="changeDraftQty(1)"
                                     class="w-8 h-8 rounded-xl hover:bg-white flex items-center justify-center font-bold text-lg text-gray-700">+</button>
                             </div>
 
                             <button id="add-to-cart-btn" onclick="addToCart()" disabled
-                                class="px-6 py-3.5 rounded-2xl font-extrabold text-base text-white bg-gray-300 cursor-not-allowed transition flex items-center gap-2 shadow-sm">
-                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gray-300 cursor-not-allowed transition flex items-center justify-center gap-2 shadow-sm">
+                                <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
                                 <span id="add-btn-text">請先選滿 3 球口味</span>
                             </button>
                         </div>
@@ -315,73 +347,60 @@
             </div>
 
             <!-- ==================== 模式 B：冰淇淋蛋糕專區 ==================== -->
-            <div id="cake-builder-area" class="hidden space-y-6">
-                <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100 space-y-5">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <div class="flex items-center gap-3">
+            <div id="cake-builder-area" class="hidden space-y-5 sm:space-y-6">
+                <section class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-pink-100 space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+                        <div class="flex items-start sm:items-center gap-2.5 min-w-0">
                             <span
-                                class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">1</span>
-                            <div>
-                                <h2 class="text-xl font-extrabold text-gray-800">選擇冰淇淋蛋糕款式（官網同步款）</h2>
-                                <p class="text-sm text-gray-600">全系列皆免費附贈<strong>一組單支蠟燭（一支一支那種）＋叉盤＋刀</strong>，以及
-                                    <strong>30 分鐘乾冰＋專屬塑膠提袋</strong></p>
+                                class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-sm sm:text-base flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">1</span>
+                            <div class="min-w-0">
+                                <h2 class="text-lg sm:text-xl font-extrabold text-gray-800">選擇冰淇淋蛋糕款式（官網同步款）</h2>
+                                <p class="text-xs sm:text-sm text-gray-600">
+                                    全系列皆免費附贈<strong>一組單支蠟燭（一支一支那種）＋叉盤＋刀</strong>，以及 <strong>30 分鐘乾冰＋專屬塑膠提袋</strong></p>
                             </div>
                         </div>
                         <a href="https://br31.tw/collections/ice-cream-cake" target="_blank" rel="noopener noreferrer"
-                            class="text-sm text-[#0054A6] hover:underline flex items-center gap-1.5 font-bold px-3 py-2 rounded-xl bg-blue-50">
+                            class="text-xs sm:text-sm text-[#0054A6] hover:underline flex items-center gap-1 font-bold px-3 py-1.5 rounded-xl bg-blue-50 self-start sm:self-auto shrink-0">
                             <span>官網蛋糕專區</span>
-                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                         </a>
                     </div>
 
-                    <div id="cake-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div id="cake-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <!-- JS 動態生成 7 款官網蛋糕卡片 -->
                     </div>
 
-                    <!-- 蛋糕附贈餐具蠟燭組與祝福小卡 -->
-                    <div class="bg-pink-50/60 border border-pink-100 rounded-2xl p-4 sm:p-5 space-y-4">
-                        <h3 class="text-base font-extrabold text-gray-800 flex items-center gap-2">
-                            <i data-lucide="sparkles" class="w-4 h-4 text-[#EE2A7B]"></i>
-                            <span>免費附贈慶生配件組與祝福小卡</span>
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label for="cake-accessory-set"
-                                    class="text-sm font-bold text-gray-700 block mb-1">免費慶生配件組</label>
-                                <select id="cake-accessory-set"
-                                    class="w-full text-sm bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:border-[#EE2A7B]">
-                                    <option value="附贈一組單支蠟燭（一支一支）＋叉盤＋蛋糕刀（免費）">附贈一組單支蠟燭（一支一支）＋叉盤＋蛋糕刀（免費）</option>
-                                    <option value="僅需叉盤＋蛋糕刀（不需蠟燭）">僅需叉盤＋蛋糕刀（不需蠟燭）</option>
-                                    <option value="不需要蠟燭、叉盤與蛋糕刀">不需要蠟燭、叉盤與蛋糕刀</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label for="cake-card-msg"
-                                    class="text-sm font-bold text-gray-700 block mb-1">祝福小卡留言（選填）</label>
-                                <input id="cake-card-msg" type="text" maxlength="30"
-                                    placeholder="例如：Happy Birthday！生日快樂"
-                                    class="w-full text-sm bg-white border border-gray-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#EE2A7B]" />
+                    <!-- 蛋糕附贈用具說明（僅告知內容，不提供選擇或卡片） -->
+                    <div class="bg-pink-50/70 border border-pink-200 rounded-2xl p-4">
+                        <div class="flex items-start gap-2.5">
+                            <i data-lucide="gift" class="w-5 h-5 text-[#EE2A7B] shrink-0 mt-0.5"></i>
+                            <div class="space-y-1 text-xs sm:text-sm text-gray-700">
+                                <div class="font-extrabold text-gray-800">蛋糕免費附贈用具說明</div>
+                                <p>每顆冰淇淋蛋糕皆附贈：<strong>一組單支蠟燭（一支一支那種）</strong>、<strong>叉盤</strong>、<strong>蛋糕刀</strong>，並免費附贈
+                                    <strong>30 分鐘乾冰</strong> 與 <strong>專屬塑膠提袋</strong>。</p>
                             </div>
                         </div>
                     </div>
 
                     <!-- 加入蛋糕至購物車 -->
-                    <div class="pt-4 border-t border-pink-100 flex flex-wrap items-center justify-between gap-4">
+                    <div
+                        class="pt-4 border-t border-pink-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5">
                         <div>
-                            <div class="text-sm text-gray-600 font-medium">蛋糕小計（含單支蠟燭組＋叉盤＋刀＋30分乾冰＋塑膠提袋）</div>
-                            <div id="cake-item-price" class="text-3xl font-black text-[#EE2A7B]">$1,550</div>
+                            <div class="text-xs sm:text-sm text-gray-600 font-medium">蛋糕小計（附單支蠟燭組、叉盤、刀、30分乾冰、塑膠提袋）</div>
+                            <div id="cake-item-price" class="text-2xl sm:text-3xl font-black text-[#EE2A7B]">$1,550
+                            </div>
                         </div>
-                        <div class="flex items-center gap-3.5">
-                            <div class="flex items-center border border-gray-200 rounded-2xl bg-gray-50 px-2.5 py-1.5">
+                        <div class="flex items-center justify-between sm:justify-end gap-3">
+                            <div class="flex items-center border border-gray-200 rounded-2xl bg-gray-50 px-2 py-1">
                                 <button onclick="changeCakeQty(-1)"
                                     class="w-8 h-8 rounded-xl hover:bg-white flex items-center justify-center font-bold text-lg text-gray-700">-</button>
-                                <span id="cake-qty" class="w-9 text-center font-extrabold text-base">1</span>
+                                <span id="cake-qty" class="w-8 text-center font-extrabold text-sm sm:text-base">1</span>
                                 <button onclick="changeCakeQty(1)"
                                     class="w-8 h-8 rounded-xl hover:bg-white flex items-center justify-center font-bold text-lg text-gray-700">+</button>
                             </div>
                             <button type="button" onclick="addCakeToCart()"
-                                class="px-6 py-3.5 rounded-2xl font-extrabold text-base text-white bg-[#EE2A7B] hover:bg-[#d61f6b] transition flex items-center gap-2 shadow-sm">
-                                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                                class="flex-1 sm:flex-initial px-5 py-3 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-[#EE2A7B] hover:bg-[#d61f6b] transition flex items-center justify-center gap-2 shadow-sm">
+                                <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
                                 <span>將蛋糕加入購物車</span>
                             </button>
                         </div>
@@ -391,29 +410,31 @@
         </div>
 
         <!-- 右側：購物車、外帶乾冰、塑膠提袋與結帳 (佔 4 欄) -->
-        <div class="lg:col-span-4">
-            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100 sticky top-28 space-y-5">
-                <div class="flex items-center justify-between border-b border-pink-100 pb-3.5">
-                    <div class="flex items-center gap-2.5">
+        <div class="lg:col-span-4 min-w-0">
+            <div
+                class="bg-white rounded-3xl p-4 sm:p-6 shadow-sm border border-pink-100 lg:sticky lg:top-28 space-y-4 sm:space-y-5">
+                <div class="flex items-center justify-between border-b border-pink-100 pb-3">
+                    <div class="flex items-center gap-2">
                         <i data-lucide="shopping-cart" class="w-5 h-5 text-[#EE2A7B]"></i>
-                        <h2 class="text-xl font-extrabold text-gray-800">我的點餐明細</h2>
+                        <h2 class="text-lg sm:text-xl font-extrabold text-gray-800">我的點餐明細</h2>
                     </div>
                     <span id="cart-count-badge"
-                        class="text-sm font-bold bg-pink-100 text-[#EE2A7B] px-3 py-0.5 rounded-full">0 件</span>
+                        class="text-xs sm:text-sm font-bold bg-pink-100 text-[#EE2A7B] px-3 py-0.5 rounded-full">0
+                        件</span>
                 </div>
 
                 <!-- 購物車列表 -->
-                <div id="cart-items-list" class="space-y-3.5 max-h-64 overflow-y-auto pr-1">
-                    <div class="text-center py-8 text-gray-400 text-base">
+                <div id="cart-items-list" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                    <div class="text-center py-7 text-gray-400 text-sm sm:text-base">
                         購物車還是空的喔！<br>快從左側挑選喜歡的冰淇淋或蛋糕吧 🍨
                     </div>
                 </div>
 
                 <!-- 外帶乾冰保冷設定 -->
-                <div class="border-t border-pink-100 pt-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
+                <div class="border-t border-pink-100 pt-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
                         <label for="dryice-option"
-                            class="text-sm font-extrabold text-gray-700 flex items-center gap-1.5">
+                            class="text-xs sm:text-sm font-extrabold text-gray-700 flex items-center gap-1.5">
                             <i data-lucide="snowflake" class="w-4 h-4 text-sky-500 shrink-0"></i>
                             <span>外帶乾冰保冷時間</span>
                         </label>
@@ -423,21 +444,22 @@
                         </span>
                     </div>
                     <select id="dryice-option" onchange="renderCart()"
-                        class="w-full text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:border-[#EE2A7B]">
+                        class="w-full text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 font-medium focus:outline-none focus:border-[#EE2A7B]">
                         <option value="FREE_30">基本乾冰 30 分鐘（外帶組合／桶裝／蛋糕／乾冰需求免費附贈）+$0</option>
                         <option value="ADD_30">加購乾冰 30 分鐘（共約 60 分鐘保冷）+$20</option>
                         <option value="ADD_60">加購乾冰 1 小時（共約 90 分鐘保冷）+$30</option>
                         <option value="NONE">現場立即食用（不需乾冰）+$0</option>
                     </select>
-                    <p class="text-xs text-gray-500">
+                    <p class="text-xs text-gray-500 leading-relaxed">
                         * 外帶組合、桶裝、蛋糕或需要乾冰者皆預設贈送 30 分鐘乾冰；延長保冷可再加購 30 分鐘 ($20) 或 1 小時 ($30)。
                     </p>
                 </div>
 
                 <!-- 塑膠提袋設定 -->
-                <div class="border-t border-pink-100 pt-4 space-y-2.5">
-                    <div class="flex items-center justify-between">
-                        <label for="bag-option" class="text-sm font-extrabold text-gray-700 flex items-center gap-1.5">
+                <div class="border-t border-pink-100 pt-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-1.5">
+                        <label for="bag-option"
+                            class="text-xs sm:text-sm font-extrabold text-gray-700 flex items-center gap-1.5">
                             <i data-lucide="shopping-bag" class="w-4 h-4 text-[#EE2A7B] shrink-0"></i>
                             <span>提袋與塑膠提袋加購</span>
                         </label>
@@ -453,7 +475,7 @@
                     </div>
 
                     <select id="bag-option" onchange="renderCart()"
-                        class="w-full text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:border-[#EE2A7B]">
+                        class="w-full text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl px-3 py-2.5 font-medium focus:outline-none focus:border-[#EE2A7B]">
                         <option value="0">不額外加購塑膠提袋（組合/蛋糕已附塑膠提袋；桶裝附基本提袋）+$0</option>
                         <option value="1">加購 塑膠提袋（小）+$1</option>
                         <option value="3">加購 塑膠提袋（大）+$3</option>
@@ -462,28 +484,28 @@
                 </div>
 
                 <!-- 付款方式與電子發票載具 -->
-                <div class="border-t border-pink-100 pt-4 space-y-3.5">
+                <div class="border-t border-pink-100 pt-4 space-y-3">
                     <div>
-                        <span class="text-sm font-extrabold text-gray-700 block mb-2">付款方式</span>
-                        <div class="grid grid-cols-3 gap-2 text-sm">
+                        <span class="text-xs sm:text-sm font-extrabold text-gray-700 block mb-2">付款方式</span>
+                        <div class="grid grid-cols-3 gap-2 text-xs sm:text-sm">
                             <label class="cursor-pointer">
                                 <input type="radio" name="payment" value="現金" checked class="peer sr-only">
                                 <div
-                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-amber-600 peer-checked:bg-amber-50 peer-checked:text-amber-700 font-bold transition">
+                                    class="text-center py-2 px-1.5 rounded-xl border border-gray-200 peer-checked:border-amber-600 peer-checked:bg-amber-50 peer-checked:text-amber-700 font-bold transition">
                                     現金
                                 </div>
                             </label>
                             <label class="cursor-pointer">
                                 <input type="radio" name="payment" value="LINE Pay" class="peer sr-only">
                                 <div
-                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#06C755] peer-checked:bg-emerald-50 peer-checked:text-[#06C755] font-bold transition">
+                                    class="text-center py-2 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#06C755] peer-checked:bg-emerald-50 peer-checked:text-[#06C755] font-bold transition">
                                     LINE Pay
                                 </div>
                             </label>
                             <label class="cursor-pointer">
                                 <input type="radio" name="payment" value="信用卡" class="peer sr-only">
                                 <div
-                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#0054A6] peer-checked:bg-blue-50 peer-checked:text-[#0054A6] font-bold transition">
+                                    class="text-center py-2 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#0054A6] peer-checked:bg-blue-50 peer-checked:text-[#0054A6] font-bold transition">
                                     信用卡
                                 </div>
                             </label>
@@ -492,35 +514,35 @@
 
                     <div>
                         <label for="carrier-input"
-                            class="text-sm font-extrabold text-gray-700 block mb-1.5">電子發票手機條碼載具（選填）</label>
+                            class="text-xs sm:text-sm font-extrabold text-gray-700 block mb-1.5">電子發票手機條碼載具（選填）</label>
                         <input id="carrier-input" type="text" maxlength="8" placeholder="例如：/AB12345（未填則開立紙本電子發票）"
-                            class="w-full text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 uppercase focus:outline-none focus:border-[#EE2A7B]" />
+                            class="w-full text-xs sm:text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 uppercase focus:outline-none focus:border-[#EE2A7B]" />
                     </div>
                 </div>
 
                 <!-- 金額總計與結帳按鈕 -->
                 <div class="border-t border-pink-100 pt-4 space-y-2">
-                    <div class="flex justify-between text-sm text-gray-600">
+                    <div class="flex justify-between text-xs sm:text-sm text-gray-600">
                         <span>商品小計</span>
                         <span id="summary-subtotal">$0</span>
                     </div>
-                    <div class="flex justify-between text-sm text-gray-600">
+                    <div class="flex justify-between text-xs sm:text-sm text-gray-600">
                         <span>乾冰加購費用</span>
                         <span id="summary-dryice">$0</span>
                     </div>
-                    <div class="flex justify-between text-sm text-gray-600">
+                    <div class="flex justify-between text-xs sm:text-sm text-gray-600">
                         <span>塑膠提袋加購</span>
                         <span id="summary-bag">$0</span>
                     </div>
                     <div class="flex justify-between items-baseline pt-2.5 border-t border-dashed border-gray-200">
-                        <span class="text-base font-extrabold text-gray-800">應付總金額</span>
-                        <span id="summary-total" class="text-3xl font-black text-[#EE2A7B]">$0</span>
+                        <span class="text-sm sm:text-base font-extrabold text-gray-800">應付總金額</span>
+                        <span id="summary-total" class="text-2xl sm:text-3xl font-black text-[#EE2A7B]">$0</span>
                     </div>
 
                     <button id="checkout-btn" onclick="submitOrder()" disabled
-                        class="w-full mt-2 py-4 rounded-2xl font-extrabold text-base text-white bg-gray-300 cursor-not-allowed transition shadow-md flex items-center justify-center gap-2">
+                        class="w-full mt-2 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gray-300 cursor-not-allowed transition shadow-md flex items-center justify-center gap-2">
                         <span>送出大巨蛋 B2 店訂單</span>
-                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 shrink-0"></i>
                     </button>
                 </div>
             </div>
@@ -530,12 +552,12 @@
     <!-- 頁尾：官方網站連結與門市資訊 -->
     <footer class="bg-white border-t border-pink-100 mt-8">
         <div
-            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600">
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 text-xs sm:text-sm text-gray-600">
             <div>
                 <strong class="text-gray-800">31冰淇淋｜台北大巨蛋 B2 店</strong>（日～四 11:00～21:30｜五、六 11:00～22:00）・實際門市供應依現場為準。
             </div>
             <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
-                class="inline-flex items-center gap-1.5 font-bold text-[#0054A6] hover:text-[#EE2A7B] transition">
+                class="inline-flex items-center gap-1.5 font-bold text-[#0054A6] hover:text-[#EE2A7B] transition shrink-0">
                 <span>查看 Baskin-Robbins 31 冰淇淋台灣官方網站完整口味介紹</span>
                 <i data-lucide="external-link" class="w-4 h-4"></i>
             </a>
@@ -546,23 +568,24 @@
     <div id="flavor-detail-modal"
         class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4"
         onclick="closeFlavorModal(event)">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl border-2 border-pink-100"
+        <div class="bg-white rounded-3xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-2xl border-2 border-pink-100"
             onclick="event.stopPropagation()">
             <div class="flex items-start justify-between gap-3">
-                <div class="flex items-center gap-4">
-                    <div id="detail-scoop" class="w-16 h-16 rounded-full scoop-ball shrink-0"></div>
-                    <div>
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <div id="detail-scoop" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full scoop-ball shrink-0"></div>
+                    <div class="min-w-0">
                         <span id="detail-tag"
                             class="inline-block text-xs font-bold px-3 py-0.5 rounded-full bg-pink-100 text-[#EE2A7B]">標籤</span>
-                        <h3 id="detail-name" class="text-2xl font-black text-gray-800 mt-1">口味名稱</h3>
+                        <h3 id="detail-name" class="text-xl sm:text-2xl font-black text-gray-800 mt-1 break-words">口味名稱
+                        </h3>
                     </div>
                 </div>
-                <button onclick="hideFlavorModal()" class="text-gray-400 hover:text-gray-700 p-1">
+                <button onclick="hideFlavorModal()" class="text-gray-400 hover:text-gray-700 p-1 shrink-0">
                     <i data-lucide="x" class="w-6 h-6"></i>
                 </button>
             </div>
 
-            <div class="bg-pink-50/60 rounded-2xl p-4 space-y-3 text-sm text-gray-700 leading-relaxed">
+            <div class="bg-pink-50/60 rounded-2xl p-4 space-y-3 text-xs sm:text-sm text-gray-700 leading-relaxed">
                 <div>
                     <span class="font-extrabold text-[#0054A6]">風味與口感介紹：</span>
                     <p id="detail-full-desc" class="mt-1 text-gray-700"></p>
@@ -577,7 +600,7 @@
                 </div>
             </div>
 
-            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+            <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
                 <button id="detail-select-btn"
                     class="flex-1 py-3 px-4 rounded-2xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-extrabold text-sm transition">
                     加入目前球位
@@ -594,31 +617,32 @@
     <!-- 結帳成功取餐號碼牌 Modal -->
     <div id="order-modal"
         class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-2 border-pink-100">
+        <div
+            class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 text-center space-y-4 shadow-2xl border-2 border-pink-100">
             <div
-                class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+                class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle-2" class="w-9 h-9 sm:w-10 sm:h-10"></i>
             </div>
             <div>
-                <span class="text-sm font-bold px-3.5 py-1 rounded-full bg-pink-100 text-[#EE2A7B]">台北大巨蛋 B2
+                <span class="text-xs sm:text-sm font-bold px-3.5 py-1 rounded-full bg-pink-100 text-[#EE2A7B]">台北大巨蛋 B2
                     店｜訂單成立</span>
-                <h3 class="text-2xl font-black text-gray-800 mt-2">訂單已傳送至門市吧檯！</h3>
-                <p class="text-sm text-gray-600 mt-1">請憑下方取餐編號至櫃檯旁「線上取餐區」結帳與領取</p>
+                <h3 class="text-xl sm:text-2xl font-black text-gray-800 mt-2">訂單已傳送至門市吧檯！</h3>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1">請憑下方取餐編號至櫃檯旁「線上取餐區」結帳與領取</p>
             </div>
 
-            <div class="bg-gradient-to-br from-[#0054A6] to-[#003B75] text-white rounded-2xl p-5 shadow-inner">
-                <div class="text-sm opacity-85">取餐號碼牌</div>
-                <div id="modal-order-number" class="text-4xl font-black tracking-wider my-1">DOME-031</div>
-                <div id="modal-order-meta" class="text-sm opacity-95 mt-2">現金付款</div>
+            <div class="bg-gradient-to-br from-[#0054A6] to-[#003B75] text-white rounded-2xl p-4 sm:p-5 shadow-inner">
+                <div class="text-xs sm:text-sm opacity-85">取餐號碼牌</div>
+                <div id="modal-order-number" class="text-3xl sm:text-4xl font-black tracking-wider my-1">DOME-031</div>
+                <div id="modal-order-meta" class="text-xs sm:text-sm opacity-95 mt-1.5">現金付款</div>
             </div>
 
             <div id="modal-order-summary"
-                class="text-left bg-gray-50 rounded-2xl p-4 text-sm text-gray-700 space-y-2 max-h-48 overflow-y-auto">
+                class="text-left bg-gray-50 rounded-2xl p-3.5 text-xs sm:text-sm text-gray-700 space-y-2 max-h-48 overflow-y-auto">
                 <!-- 訂單明細摘要 -->
             </div>
 
             <button onclick="closeOrderModal()"
-                class="w-full py-3.5 rounded-2xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-extrabold text-base transition">
+                class="w-full py-3.5 rounded-2xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-extrabold text-sm sm:text-base transition">
                 完成並繼續點餐
             </button>
         </div>
@@ -629,8 +653,8 @@
         const OFFICIAL_MENU_URL = 'https://br31.tw/collections/icecream';
         const EXTRA_SCOOP_PRICE = 25;
         const BASE_TRIPLE_SCOOPS = 3;
-        const MAX_TOTAL_SCOOPS_DEFAULT = 10; // 小貪吃鬼節紙杯最多可加到 10 球
-        const MAX_TOTAL_SCOOPS_WAFFLE = 5;   // 脆皮最多只能裝到 5 球
+        const MAX_TOTAL_SCOOPS_DEFAULT = 10;
+        const MAX_TOTAL_SCOOPS_WAFFLE = 5;
 
         // 1. 單點規格（迷你三球排在標準雙球後面）
         const SINGLE_PRODUCTS = [
@@ -641,15 +665,22 @@
             { id: 'TRIPLE_POP', mode: 'SINGLE', name: '迷你三球', price: 150, minScoops: 3, maxScoops: 3, allowSugarCone: false, badge: '貪吃鬼節加球' }
         ];
 
-        // 2. 外帶多入組合禮盒（贈30分鐘乾冰＋免費附塑膠提袋）
-        const COMBO_PRODUCTS = [
-            { id: 'COMBO_4', mode: 'COMBO', name: '外帶 4 入組合', price: 420, minScoops: 4, maxScoops: 4, badge: '贈30分乾冰＋塑膠提袋', desc: '任選 4 球標準單球獨立杯裝' },
-            { id: 'COMBO_6', mode: 'COMBO', name: '外帶 6 入組合', price: 620, minScoops: 6, maxScoops: 6, badge: '贈30分乾冰＋塑膠提袋', desc: '任選 6 球標準單球獨立杯裝' },
-            { id: 'COMBO_8', mode: 'COMBO', name: '外帶 8 入組合', price: 820, minScoops: 8, maxScoops: 8, badge: '贈30分乾冰＋塑膠提袋', desc: '任選 8 球標準單球分享盒' },
-            { id: 'COMBO_12', mode: 'COMBO', name: '外帶 12 入派對組合', price: 1200, minScoops: 12, maxScoops: 12, badge: '贈30分乾冰＋塑膠提袋', desc: '任選 12 球標準單球派對盒' }
+        // 2. 外帶多入組合禮盒（分標準球 / 兒童球；贈30分鐘乾冰＋免費附塑膠提袋）
+        const COMBO_STANDARD_PRODUCTS = [
+            { id: 'COMBO_STD_4', mode: 'COMBO', scoopType: 'STANDARD', scoopTypeLabel: '標準球', name: '標準球 4 入組合', price: 420, minScoops: 4, maxScoops: 4, badge: '標準球｜贈乾冰＋提袋', desc: '任選 4 球標準單球獨立杯裝' },
+            { id: 'COMBO_STD_6', mode: 'COMBO', scoopType: 'STANDARD', scoopTypeLabel: '標準球', name: '標準球 6 入組合', price: 620, minScoops: 6, maxScoops: 6, badge: '標準球｜贈乾冰＋提袋', desc: '任選 6 球標準單球獨立杯裝' },
+            { id: 'COMBO_STD_8', mode: 'COMBO', scoopType: 'STANDARD', scoopTypeLabel: '標準球', name: '標準球 8 入組合', price: 820, minScoops: 8, maxScoops: 8, badge: '標準球｜贈乾冰＋提袋', desc: '任選 8 球標準單球分享盒' },
+            { id: 'COMBO_STD_12', mode: 'COMBO', scoopType: 'STANDARD', scoopTypeLabel: '標準球', name: '標準球 12 入組合', price: 1200, minScoops: 12, maxScoops: 12, badge: '標準球｜贈乾冰＋提袋', desc: '任選 12 球標準單球派對盒' }
         ];
 
-        // 3. 外帶家庭號桶裝（贈30分鐘乾冰；僅附基本提袋，塑膠提袋需另外加購）
+        const COMBO_KIDS_PRODUCTS = [
+            { id: 'COMBO_KIDS_4', mode: 'COMBO', scoopType: 'KIDS', scoopTypeLabel: '兒童球', name: '兒童球 4 入組合', price: 340, minScoops: 4, maxScoops: 4, badge: '兒童球｜贈乾冰＋提袋', desc: '任選 4 球兒童球獨立杯裝' },
+            { id: 'COMBO_KIDS_6', mode: 'COMBO', scoopType: 'KIDS', scoopTypeLabel: '兒童球', name: '兒童球 6 入組合', price: 500, minScoops: 6, maxScoops: 6, badge: '兒童球｜贈乾冰＋提袋', desc: '任選 6 球兒童球獨立杯裝' },
+            { id: 'COMBO_KIDS_8', mode: 'COMBO', scoopType: 'KIDS', scoopTypeLabel: '兒童球', name: '兒童球 8 入組合', price: 660, minScoops: 8, maxScoops: 8, badge: '兒童球｜贈乾冰＋提袋', desc: '任選 8 球兒童球分享盒' },
+            { id: 'COMBO_KIDS_12', mode: 'COMBO', scoopType: 'KIDS', scoopTypeLabel: '兒童球', name: '兒童球 12 入組合', price: 960, minScoops: 12, maxScoops: 12, badge: '兒童球｜贈乾冰＋提袋', desc: '任選 12 球兒童球派對盒' }
+        ];
+
+        // 3. 外帶家庭號桶裝
         const TUB_PRODUCTS = [
             { id: 'TUB_SOLO', mode: 'TUB', name: '獨享杯', price: 290, minScoops: 1, maxScoops: 2, badge: '贈30分乾冰｜附基本提袋', desc: '可選 1～2 種口味（選滿 1 種即可加入）' },
             { id: 'TUB_FAMILY', mode: 'TUB', name: '家庭杯', price: 490, minScoops: 1, maxScoops: 3, badge: '贈30分乾冰｜附基本提袋', desc: '可選 1～3 種口味（選滿 1 種即可加入）' },
@@ -774,6 +805,7 @@
         // 7. 應用程式狀態
         let state = {
             orderMode: 'SINGLE',
+            comboScoopType: 'STANDARD',
             selectedProductId: 'TRIPLE_POP',
             selectedContainerId: 'CUP',
             extraScoops: 0,
@@ -848,13 +880,47 @@
                 state.selectedProductId = 'TRIPLE_POP';
                 state.selectedContainerId = 'CUP';
             } else if (mode === 'COMBO') {
-                state.selectedProductId = 'COMBO_4';
+                state.comboScoopType = 'STANDARD';
+                state.selectedProductId = 'COMBO_STD_4';
             } else if (mode === 'TUB') {
                 state.selectedProductId = 'TUB_SOLO';
             }
 
             renderModeUI();
             lucide.createIcons();
+        }
+
+        function setComboScoopType(type) {
+            state.comboScoopType = type;
+            const list = type === 'KIDS' ? COMBO_KIDS_PRODUCTS : COMBO_STANDARD_PRODUCTS;
+            const currentProd = getCurrentProduct();
+            const idx = Math.max(0, getProductsForCurrentMode().findIndex(p => p.id === currentProd.id));
+            state.selectedProductId = (list[idx] || list[0]).id;
+
+            const target = getTargetSlotCount();
+            if (state.selectedFlavors.length > target) {
+                state.selectedFlavors = state.selectedFlavors.slice(0, target);
+            }
+
+            updateComboScoopTypeButtons();
+            renderProducts();
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+        }
+
+        function updateComboScoopTypeButtons() {
+            const stdBtn = document.getElementById('combo-type-STANDARD');
+            const kidsBtn = document.getElementById('combo-type-KIDS');
+            if (!stdBtn || !kidsBtn) return;
+
+            if (state.comboScoopType === 'STANDARD') {
+                stdBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#0054A6] text-white';
+                kidsBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white text-gray-700 border border-pink-200 hover:bg-pink-100/60';
+            } else {
+                kidsBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-[#EE2A7B] text-white';
+                stdBtn.className = 'px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition bg-white text-gray-700 border border-pink-200 hover:bg-pink-100/60';
+            }
         }
 
         function renderModeUI() {
@@ -865,6 +931,7 @@
             const packBanner = document.getElementById('packaging-info-banner');
             const packText = document.getElementById('packaging-info-text');
             const sizeGrid = document.getElementById('size-grid');
+            const comboTypeBar = document.getElementById('combo-scoop-type-bar');
 
             if (state.orderMode === 'CAKE') {
                 icecreamArea.classList.add('hidden');
@@ -881,27 +948,31 @@
                 document.getElementById('step1-subtitle').textContent = '單點杯裝 / 甜筒基礎價格';
                 document.getElementById('slot-guide-label').textContent = '目前搭配槽位（由下層至上層挖取順序）：';
                 step2Container.classList.remove('hidden');
+                comboTypeBar.classList.add('hidden');
                 flavorStepBadge.textContent = '3';
                 packBanner.classList.add('hidden');
-                sizeGrid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5';
+                sizeGrid.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3';
             } else if (state.orderMode === 'COMBO') {
                 document.getElementById('step1-title').textContent = '選擇外帶多入組合禮盒';
-                document.getElementById('step1-subtitle').textContent = '獨立杯裝組合｜送 30 分鐘乾冰＋免費塑膠提袋';
+                document.getElementById('step1-subtitle').textContent = '分標準球／兒童球｜送 30 分鐘乾冰＋免費塑膠提袋';
                 document.getElementById('slot-guide-label').textContent = '禮盒口味搭配槽位（可自由混搭或重複口味）：';
                 step2Container.classList.add('hidden');
+                comboTypeBar.classList.remove('hidden');
+                updateComboScoopTypeButtons();
                 flavorStepBadge.textContent = '2';
                 packBanner.classList.remove('hidden');
-                packText.textContent = '外帶組合禮盒預設免費附贈「30 分鐘乾冰」與「專屬塑膠提袋」（如需更長保冷可於右側購物車加購乾冰）。';
-                sizeGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3.5';
+                packText.textContent = '外帶組合禮盒（標準球／兒童球）皆預設免費附贈「30 分鐘乾冰」與「專屬塑膠提袋」（如需更長保冷可於右側購物車加購乾冰）。';
+                sizeGrid.className = 'grid grid-cols-2 gap-3';
             } else if (state.orderMode === 'TUB') {
                 document.getElementById('step1-title').textContent = '選擇外帶家庭號桶裝';
                 document.getElementById('step1-subtitle').textContent = '獨享杯 1-2 種 / 家庭杯 1-3 種 / 巨無霸杯 1-4 種口味';
                 document.getElementById('slot-guide-label').textContent = '桶裝口味搭配槽位（至少選 1 種口味即可加入購物車）：';
                 step2Container.classList.add('hidden');
+                comboTypeBar.classList.add('hidden');
                 flavorStepBadge.textContent = '2';
                 packBanner.classList.remove('hidden');
                 packText.textContent = '外帶桶裝免費附贈「30 分鐘乾冰」與「基本提袋」；若需要外層塑膠提袋，可於右側購物車加購（小 $1 / 大 $3 / 特大 $10）。';
-                sizeGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3.5';
+                sizeGrid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-3';
             }
 
             renderProducts();
@@ -913,7 +984,9 @@
         }
 
         function getProductsForCurrentMode() {
-            if (state.orderMode === 'COMBO') return COMBO_PRODUCTS;
+            if (state.orderMode === 'COMBO') {
+                return state.comboScoopType === 'KIDS' ? COMBO_KIDS_PRODUCTS : COMBO_STANDARD_PRODUCTS;
+            }
             if (state.orderMode === 'TUB') return TUB_PRODUCTS;
             return SINGLE_PRODUCTS;
         }
@@ -980,17 +1053,17 @@
 
                 return `
           <button onclick="selectProduct('${prod.id}')"
-            class="text-left p-4 rounded-2xl border-2 transition relative flex flex-col justify-between ${isSelected
+            class="text-left p-3.5 sm:p-4 rounded-2xl border-2 transition relative flex flex-col justify-between min-w-0 ${isSelected
                         ? 'border-[#EE2A7B] bg-pink-50/70 shadow-sm'
                         : 'border-gray-100 bg-white hover:border-pink-200'
                     }">
-            <div>
-              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-2 ${isSelected ? 'bg-[#EE2A7B] text-white' : 'bg-gray-100 text-gray-600'
+            <div class="min-w-0">
+              <span class="inline-block text-xs font-bold px-2 py-0.5 rounded-full mb-1.5 ${isSelected ? 'bg-[#EE2A7B] text-white' : 'bg-gray-100 text-gray-600'
                     }">${prod.badge}</span>
-              <div class="font-extrabold text-base text-gray-800">${prod.name}</div>
-              <div class="text-sm text-gray-500 mt-0.5">${prod.desc || scoopLabel}</div>
+              <div class="font-extrabold text-sm sm:text-base text-gray-800 leading-snug">${prod.name}</div>
+              <div class="text-xs sm:text-sm text-gray-500 mt-0.5 leading-snug">${prod.desc || scoopLabel}</div>
             </div>
-            <div class="mt-3 text-xl font-black ${isSelected ? 'text-[#EE2A7B]' : 'text-[#0054A6]'}">
+            <div class="mt-3 text-lg sm:text-xl font-black ${isSelected ? 'text-[#EE2A7B]' : 'text-[#0054A6]'}">
               $${prod.price}
             </div>
           </button>
@@ -1028,20 +1101,20 @@
                 return `
           <button onclick="${isDisabled ? '' : `selectContainer('${cont.id}')`}"
             ${isDisabled ? 'disabled' : ''}
-            class="text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between ${isDisabled
+            class="text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex flex-col justify-between min-w-0 ${isDisabled
                         ? 'border-gray-100 bg-gray-100/80 opacity-50 cursor-not-allowed'
                         : isSelected
                             ? 'border-[#0054A6] bg-blue-50/60 shadow-sm'
                             : 'border-gray-100 bg-white hover:border-blue-200'
                     }">
             <div class="flex items-start justify-between gap-2">
-              <span class="font-extrabold text-sm sm:text-base text-gray-800">${cont.name}</span>
-              <span class="shrink-0 text-sm font-black ${cont.price === 0 ? 'text-emerald-600' : 'text-[#EE2A7B]'
+              <span class="font-extrabold text-xs sm:text-sm text-gray-800 leading-snug">${cont.name}</span>
+              <span class="shrink-0 text-xs sm:text-sm font-black ${cont.price === 0 ? 'text-emerald-600' : 'text-[#EE2A7B]'
                     }">
                 ${cont.price === 0 ? '免費' : `+$${cont.price}`}
               </span>
             </div>
-            <div class="text-xs sm:text-sm text-gray-500 mt-1.5">
+            <div class="text-xs text-gray-500 mt-1.5">
               ${isDisabled ? '⚠️ 迷你三球不適用小甜筒' : cont.desc}
             </div>
           </button>
@@ -1125,24 +1198,24 @@
 
                 if (flavor) {
                     html += `
-            <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-pink-200 shadow-xs">
-              <div class="w-9 h-9 rounded-full scoop-ball shrink-0" style="background-color: ${flavor.color};"></div>
-              <div>
+            <div class="flex items-center gap-2.5 bg-white px-3.5 py-2 rounded-2xl border border-pink-200 shadow-2xs">
+              <div class="w-8 h-8 rounded-full scoop-ball shrink-0" style="background-color: ${flavor.color};"></div>
+              <div class="min-w-0">
                 <div class="text-xs text-gray-500 font-bold">${layerLabel}</div>
-                <div class="text-sm font-extrabold text-gray-800">${flavor.name}</div>
+                <div class="text-xs sm:text-sm font-extrabold text-gray-800 truncate">${flavor.name}</div>
               </div>
-              <button onclick="removeFlavorAt(${i})" class="ml-1 text-gray-400 hover:text-red-500" title="移除此口味">
-                <i data-lucide="x-circle" class="w-5 h-5"></i>
+              <button onclick="removeFlavorAt(${i})" class="ml-0.5 text-gray-400 hover:text-red-500 shrink-0" title="移除此口味">
+                <i data-lucide="x-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
               </button>
             </div>
           `;
                 } else {
                     html += `
-            <div class="flex items-center gap-3 bg-white/60 px-4 py-2.5 rounded-2xl border-2 border-dashed border-pink-200">
-              <div class="w-9 h-9 rounded-full bg-pink-100/70 flex items-center justify-center text-pink-500 text-sm font-bold">?</div>
+            <div class="flex items-center gap-2.5 bg-white/60 px-3.5 py-2 rounded-2xl border-2 border-dashed border-pink-200">
+              <div class="w-8 h-8 rounded-full bg-pink-100/70 flex items-center justify-center text-pink-500 text-xs sm:text-sm font-bold shrink-0">?</div>
               <div>
                 <div class="text-xs text-gray-500 font-bold">${layerLabel}</div>
-                <div class="text-sm text-gray-500">${isOptionalSlot ? '可再多選 1 種口味' : '請從下方點選口味'}</div>
+                <div class="text-xs text-gray-500">${isOptionalSlot ? '可再多選 1 種口味' : '請從下方點選口味'}</div>
               </div>
             </div>
           `;
@@ -1184,20 +1257,20 @@
             });
 
             if (filtered.length === 0) {
-                grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-base">找不到符合「${state.searchQuery}」的口味喔！</div>`;
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-sm sm:text-base">找不到符合「${state.searchQuery}」的口味喔！</div>`;
                 return;
             }
 
             grid.innerHTML = filtered.map(flavor => {
                 const selectedCount = state.selectedFlavors.filter(sf => sf.id === flavor.id).length;
                 return `
-          <div class="group text-left p-4 rounded-2xl border transition relative flex flex-col justify-between ${selectedCount > 0
-                        ? 'border-[#EE2A7B] bg-pink-50/50 shadow-xs'
-                        : 'border-gray-100 bg-white hover:border-pink-200 hover:shadow-xs'
+          <div class="group text-left p-3.5 sm:p-4 rounded-2xl border transition relative flex flex-col justify-between min-w-0 ${selectedCount > 0
+                        ? 'border-[#EE2A7B] bg-pink-50/50 shadow-2xs'
+                        : 'border-gray-100 bg-white hover:border-pink-200 hover:shadow-2xs'
                     }">
             <div onclick="pickFlavor(${flavor.id})" class="cursor-pointer">
-              <div class="flex items-center justify-between mb-2.5">
-                <div class="w-11 h-11 rounded-full scoop-ball" style="background-color: ${flavor.color};"></div>
+              <div class="flex items-center justify-between mb-2">
+                <div class="w-10 h-10 rounded-full scoop-ball" style="background-color: ${flavor.color};"></div>
                 ${selectedCount > 0
                         ? `<span class="bg-[#EE2A7B] text-white text-xs font-black px-2.5 py-0.5 rounded-full">已選 ${selectedCount} 球</span>`
                         : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${flavor.category === 'MONTHLY' ? 'bg-pink-100 text-[#EE2A7B]' :
@@ -1205,12 +1278,12 @@
                         }">${flavor.tag}</span>`
                     }
               </div>
-              <div class="font-extrabold text-base text-gray-800 group-hover:text-[#EE2A7B] transition">${flavor.name}</div>
-              <p class="text-sm text-gray-600 mt-1.5 leading-relaxed">${flavor.desc}</p>
-              <p class="text-xs text-gray-500 mt-2">口感：${flavor.texture}</p>
+              <div class="font-extrabold text-sm sm:text-base text-gray-800 group-hover:text-[#EE2A7B] transition">${flavor.name}</div>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">${flavor.desc}</p>
+              <p class="text-xs text-gray-500 mt-1.5">口感：${flavor.texture}</p>
             </div>
 
-            <div class="mt-3.5 pt-2.5 border-t border-pink-50 flex items-center justify-between text-xs sm:text-sm">
+            <div class="mt-3 pt-2 border-t border-pink-50 flex items-center justify-between text-xs sm:text-sm">
               <button type="button" onclick="openFlavorModal(${flavor.id})" class="font-bold text-[#0054A6] hover:text-[#EE2A7B] transition">
                 詳細介紹
               </button>
@@ -1232,19 +1305,19 @@
                 const isSelected = cake.id === state.selectedCakeId;
                 return `
           <button type="button" onclick="selectCake('${cake.id}')"
-            class="text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between ${isSelected ? 'border-[#EE2A7B] bg-pink-50/70 shadow-sm' : 'border-gray-100 bg-white hover:border-pink-200'
+            class="text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between min-w-0 ${isSelected ? 'border-[#EE2A7B] bg-pink-50/70 shadow-sm' : 'border-gray-100 bg-white hover:border-pink-200'
                     }">
-            <div>
-              <div class="h-24 rounded-xl bg-gradient-to-r ${cake.color} mb-3 flex items-center justify-center shadow-inner">
+            <div class="min-w-0">
+              <div class="h-20 sm:h-24 rounded-xl bg-gradient-to-r ${cake.color} mb-3 flex items-center justify-center shadow-inner">
                 <span class="bg-white/90 text-gray-800 text-xs font-extrabold px-3 py-1 rounded-full shadow-2xs">${cake.tag}</span>
               </div>
-              <div class="font-extrabold text-base text-gray-800">${cake.name}</div>
-              <p class="text-sm text-gray-600 mt-1 leading-relaxed">${cake.desc}</p>
-              <p class="text-xs text-[#0054A6] font-semibold mt-2">內含口味：${cake.flavorsIncluded}</p>
+              <div class="font-extrabold text-sm sm:text-base text-gray-800">${cake.name}</div>
+              <p class="text-xs sm:text-sm text-gray-600 mt-1 leading-relaxed">${cake.desc}</p>
+              <p class="text-xs text-[#0054A6] font-semibold mt-1.5">內含口味：${cake.flavorsIncluded}</p>
             </div>
-            <div class="mt-3 pt-2.5 border-t border-pink-100 flex items-center justify-between">
-              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">含單支蠟燭組＋叉盤＋刀</span>
-              <span class="text-xl font-black ${isSelected ? 'text-[#EE2A7B]' : 'text-[#0054A6]'}">$${cake.price.toLocaleString()}</span>
+            <div class="mt-3 pt-2.5 border-t border-pink-100 flex flex-wrap items-center justify-between gap-1">
+              <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">附單支蠟燭組＋叉盤＋刀</span>
+              <span class="text-lg sm:text-xl font-black ${isSelected ? 'text-[#EE2A7B]' : 'text-[#0054A6]'}">$${cake.price.toLocaleString()}</span>
             </div>
           </button>
         `;
@@ -1271,15 +1344,11 @@
 
         function addCakeToCart() {
             const cake = CAKES.find(c => c.id === state.selectedCakeId) || CAKES[0];
-            const accessorySet = document.getElementById('cake-accessory-set').value;
-            const cardMsg = document.getElementById('cake-card-msg').value.trim();
 
             state.cart.push({
                 uid: Date.now() + Math.random(),
                 itemType: 'CAKE',
                 cake,
-                accessorySet,
-                cardMsg,
                 qty: state.cakeQty
             });
 
@@ -1290,7 +1359,6 @@
 
             state.cakeQty = 1;
             document.getElementById('cake-qty').textContent = '1';
-            document.getElementById('cake-card-msg').value = '';
             renderCart();
         }
 
@@ -1475,7 +1543,7 @@
 
             if (state.cart.length === 0) {
                 listEl.innerHTML = `
-          <div class="text-center py-8 text-gray-400 text-base">
+          <div class="text-center py-7 text-gray-400 text-sm sm:text-base">
             購物車還是空的喔！<br>快從左側挑選喜歡的冰淇淋或蛋糕吧 🍨
           </div>`;
                 document.getElementById('summary-subtotal').textContent = '$0';
@@ -1497,15 +1565,15 @@
                     return `
             <div class="bg-pink-50/50 border border-pink-100 rounded-2xl p-3.5 relative">
               <div class="flex justify-between items-start gap-2">
-                <div class="font-extrabold text-sm text-gray-800">
+                <div class="font-extrabold text-xs sm:text-sm text-gray-800">
                   🎂 ${item.cake.name} × ${item.qty}
                 </div>
-                <button onclick="removeCartItem(${item.uid})" class="text-gray-400 hover:text-red-500">
+                <button onclick="removeCartItem(${item.uid})" class="text-gray-400 hover:text-red-500 shrink-0">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               </div>
-              <div class="text-xs text-gray-600 mt-1">配件：${item.accessorySet}${item.cardMsg ? `｜小卡「${item.cardMsg}」` : ''}</div>
-              <div class="flex items-center justify-between mt-2">
+              <div class="text-xs text-gray-600 mt-1">附單支蠟燭組、叉盤、刀、30分乾冰、塑膠提袋</div>
+              <div class="flex flex-wrap items-center justify-between gap-1 mt-2">
                 <span class="text-xs font-bold bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded">附30分乾冰＋塑膠提袋</span>
                 <div class="text-sm font-black text-[#EE2A7B]">$${itemTotal.toLocaleString()}</div>
               </div>
@@ -1534,15 +1602,15 @@
                 return `
           <div class="bg-pink-50/50 border border-pink-100 rounded-2xl p-3.5 relative">
             <div class="flex justify-between items-start gap-2">
-              <div class="font-extrabold text-sm text-gray-800">
+              <div class="font-extrabold text-xs sm:text-sm text-gray-800">
                 ${item.product.name}${scoopBadge}<span class="text-gray-600 font-medium">${containerText}</span> × ${item.qty}
               </div>
-              <button onclick="removeCartItem(${item.uid})" class="text-gray-400 hover:text-red-500">
+              <button onclick="removeCartItem(${item.uid})" class="text-gray-400 hover:text-red-500 shrink-0">
                 <i data-lucide="trash-2" class="w-4 h-4"></i>
               </button>
             </div>
-            <div class="text-xs sm:text-sm text-gray-600 mt-1 leading-snug">口味：${flavorNames}</div>
-            <div class="flex items-center justify-between mt-2 gap-1">
+            <div class="text-xs text-gray-600 mt-1 leading-snug">口味：${flavorNames}</div>
+            <div class="flex flex-wrap items-center justify-between gap-1 mt-2">
               ${packBadge || `<span></span>`}
               <div class="text-sm font-black text-[#EE2A7B] shrink-0">$${pricing.finalTotal.toLocaleString()}</div>
             </div>
@@ -1584,7 +1652,7 @@
 
             const itemsHtml = state.cart.map(item => {
                 if (item.itemType === 'CAKE') {
-                    return `<div>• <strong>🎂 ${item.cake.name} × ${item.qty}</strong><br><span class="text-gray-600 pl-2">${item.accessorySet}${item.cardMsg ? `｜小卡：${item.cardMsg}` : ''}</span></div>`;
+                    return `<div>• <strong>🎂 ${item.cake.name} × ${item.qty}</strong><br><span class="text-gray-600 pl-2">附單支蠟燭組、叉盤、刀、30分乾冰、塑膠提袋</span></div>`;
                 }
                 const flavors = item.flavors.map((f, idx) => `${item.itemType === 'TUB' ? `口味${idx + 1}` : `第${idx + 1}球`}：${f.name}`).join('、');
                 const scoopInfo = (item.itemType === 'SINGLE' && item.totalScoops > item.product.minScoops) ? `（共 ${item.totalScoops} 球）` : '';
