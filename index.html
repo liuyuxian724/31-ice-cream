@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>31冰淇淋｜台北大巨蛋 B2 店 線上點餐系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Noto Sans TC & Poppins -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        html {
+            font-size: 17px;
+        }
+
+        body {
+            font-family: 'Poppins', 'Noto Sans TC', sans-serif;
+            background-color: #FFF7FA;
+            color: #2D2638;
+            line-height: 1.6;
+        }
+
+        .br-pink {
+            color: #EE2A7B;
+        }
+
+        .bg-br-pink {
+            background-color: #EE2A7B;
+        }
+
+        .border-br-pink {
+            border-color: #EE2A7B;
+        }
+
+        .br-blue {
+            color: #0054A6;
+        }
+
+        .bg-br-blue {
+            background-color: #0054A6;
+        }
+
+        .border-br-blue {
+            border-color: #0054A6;
+        }
+
+        .scoop-ball {
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: inset -6px -6px 14px rgba(0, 0, 0, 0.12), inset 4px 4px 10px rgba(255, 255, 255, 0.65), 0 6px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .scoop-ball:hover {
+            transform: translateY(-2px) scale(1.03);
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #FFF0F6;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #F49AC1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+
+    <!-- 頂部品牌與每月活動引擎模擬器 -->
+    <header class="bg-white border-b border-pink-100 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- 第一列：Logo 與台北大巨蛋 B2 門市資訊 -->
+            <div class="flex flex-wrap items-center justify-between py-3.5 gap-3">
+                <div class="flex items-center gap-3.5">
+                    <div
+                        class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#EE2A7B] to-[#FF6CAB] flex items-center justify-center text-white font-black text-2xl shadow-md shrink-0">
+                        31
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0054A6]">
+                                Baskin-Robbins <span class="text-[#EE2A7B]">31冰淇淋</span>
+                            </h1>
+                            <span class="text-sm font-bold px-3 py-0.5 rounded-full bg-pink-100 text-[#EE2A7B]">台北大巨蛋 B2
+                                店</span>
+                            <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
+                                class="inline-flex items-center gap-1.5 text-sm font-bold px-3 py-0.5 rounded-full bg-blue-50 text-[#0054A6] hover:bg-blue-100 border border-blue-200 transition">
+                                <span>31 台灣官網完整口味</span>
+                                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                        <p class="text-sm text-gray-600 flex items-center gap-1.5 mt-1">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-[#EE2A7B] shrink-0"></i>
+                            <span>遠東 Garden City 地下二樓商場</span>
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 門市營業時間徽章 -->
+                <div
+                    class="flex items-center gap-2 bg-pink-50 border border-pink-200 px-4 py-2 rounded-2xl text-sm font-bold text-gray-800">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+                    <span>日～四 11:00～21:30 ｜ 五、六 11:00～22:00</span>
+                </div>
+            </div>
+
+            <!-- 第二列：每月活動引擎模擬列 -->
+            <div
+                class="py-3 border-t border-pink-50 flex flex-wrap items-center justify-between gap-2.5 bg-gradient-to-r from-blue-50/80 via-pink-50/80 to-blue-50/80 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+                <div class="flex items-center gap-2 text-sm sm:text-base font-bold text-[#0054A6]">
+                    <span
+                        class="bg-[#0054A6] text-white text-xs sm:text-sm px-2.5 py-0.5 rounded-md flex items-center gap-1 shrink-0">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> 檔期活動
+                    </span>
+                    <span id="promo-banner-text">🎃 小貪吃鬼節（11.16～1.3）：迷你三球 $150，每多加 1 球 +$25（脆皮最多裝到 5 球）</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label for="promo-selector" class="text-sm text-gray-700 font-semibold">切換活動規則測試：</label>
+                    <select id="promo-selector"
+                        class="text-sm bg-white border border-blue-200 text-[#0054A6] font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#EE2A7B]">
+                        <option value="GLUTTON_FEST" selected>小貪吃鬼節（11.16～1.3）：迷你三球每加1球 +$25（脆皮上限5球）</option>
+                        <option value="NONE">無活動（常態原價）</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區：左側點餐組裝區 + 右側購物車與結帳 -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- 左側：3步驟點餐組裝區 (佔 8 欄) -->
+        <div class="lg:col-span-8 space-y-6">
+
+            <!-- 步驟 1：選擇規格（球數與尺寸） -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">1</span>
+                        <h2 class="text-xl font-extrabold text-gray-800">選擇規格與球數</h2>
+                    </div>
+                    <span class="text-sm text-gray-500 font-medium">單點杯裝 / 甜筒基礎價格</span>
+                </div>
+
+                <div id="size-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5">
+                    <!-- JS 動態生成 5 種規格卡片 -->
+                </div>
+
+                <!-- 小貪吃鬼節加球控制區（當選擇迷你三球且啟用小貪吃鬼節活動時顯示） -->
+                <div id="glutton-extra-box"
+                    class="hidden mt-4 bg-gradient-to-r from-pink-50 to-amber-50 border-2 border-pink-200 rounded-2xl p-4 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <div class="text-sm sm:text-base font-extrabold text-[#EE2A7B]">
+                                小貪吃鬼節加球（活動期間 11.16～1.3）
+                            </div>
+                            <div id="glutton-limit-text" class="text-sm text-gray-700 mt-0.5">
+                                以「迷你三球 $150」為基礎，每多加 1 球 +$25（目前最多可加至 6 球；若選脆皮最多 5 球）
+                            </div>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 bg-white border border-pink-200 rounded-2xl px-3 py-1.5 shadow-2xs">
+                            <button type="button" onclick="changeExtraScoops(-1)"
+                                class="w-8 h-8 rounded-xl bg-pink-50 hover:bg-pink-100 text-[#EE2A7B] font-black text-lg flex items-center justify-center transition">-</button>
+                            <div class="text-center min-w-[78px]">
+                                <div class="text-xs text-gray-500 font-bold">加購球數</div>
+                                <div id="extra-scoops-count" class="text-base font-black text-gray-800">+0 球</div>
+                            </div>
+                            <button type="button" id="add-extra-scoop-btn" onclick="changeExtraScoops(1)"
+                                class="w-8 h-8 rounded-xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-black text-lg flex items-center justify-center transition">+</button>
+                        </div>
+                    </div>
+                    <div class="text-xs sm:text-sm font-semibold text-[#0054A6]">
+                        加球計算公式：迷你三球 $150 ＋ 加購球數 × $25 ＋ 容器加價
+                    </div>
+                </div>
+            </section>
+
+            <!-- 步驟 2：選擇容器（含相容性防呆） -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">2</span>
+                        <h2 class="text-xl font-extrabold text-gray-800">選擇容器</h2>
+                    </div>
+                    <span id="container-rule-note"
+                        class="text-sm font-semibold text-[#0054A6] bg-blue-50 px-3 py-1 rounded-full">
+                        小甜筒僅適用單球與雙球規格；脆皮全規格皆可加購
+                    </span>
+                </div>
+
+                <div id="container-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3.5">
+                    <!-- JS 動態生成 6 種容器卡片 -->
+                </div>
+            </section>
+
+            <!-- 步驟 3：挑選口味（對應官方 br31.tw 完整 34 種口味 + 詳細介紹 + 官網連結） -->
+            <section class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex items-center gap-3">
+                        <span
+                            class="w-8 h-8 rounded-full bg-[#EE2A7B] text-white font-bold text-base flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <h2 class="text-xl font-extrabold text-gray-800">挑選冰淇淋口味</h2>
+                            <p class="text-sm text-gray-600 mt-0.5">點擊口味填入下方球位；也可點「詳細介紹」查看口感與食材說明</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
+                            class="text-sm text-[#0054A6] hover:underline flex items-center gap-1.5 font-bold px-3 py-2 rounded-xl bg-blue-50">
+                            <span>前往官方口味頁</span>
+                            <i data-lucide="external-link" class="w-4 h-4"></i>
+                        </a>
+                        <button onclick="clearSelectedFlavors()"
+                            class="text-sm text-gray-600 hover:text-[#EE2A7B] flex items-center gap-1.5 font-semibold px-3 py-2 rounded-xl hover:bg-pink-50 transition">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i> 清空重選
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 視覺化口味槽位預覽區 -->
+                <div class="bg-gradient-to-r from-pink-50/90 to-blue-50/70 rounded-2xl p-4 mb-5 border border-pink-100">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                        <span class="text-sm font-bold text-gray-700">目前搭配槽位（由下層至上層挖取順序）：</span>
+                        <span id="slot-counter" class="text-sm sm:text-base font-extrabold text-[#EE2A7B]">已選 0 / 3
+                            球</span>
+                    </div>
+                    <div id="scoop-slots-container" class="flex flex-wrap items-center gap-3.5">
+                        <!-- JS 動態生成口味球槽位 -->
+                    </div>
+                </div>
+
+                <!-- 官方分類篩選與搜尋 -->
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <div class="flex flex-wrap gap-2" id="category-tabs">
+                        <button data-cat="ALL"
+                            class="cat-btn active px-3.5 py-2 rounded-full text-sm font-bold bg-[#EE2A7B] text-white transition">全部口味
+                            (34)</button>
+                        <button data-cat="MONTHLY"
+                            class="cat-btn px-3.5 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">當月推薦
+                            / NEW</button>
+                        <button data-cat="SEASONAL"
+                            class="cat-btn px-3.5 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">季節口味</button>
+                        <button data-cat="CLASSIC"
+                            class="cat-btn px-3.5 py-2 rounded-full text-sm font-bold bg-gray-100 text-gray-700 hover:bg-pink-100 transition">經典口味</button>
+                    </div>
+                    <div class="relative w-full sm:w-60">
+                        <i data-lucide="search"
+                            class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input id="flavor-search" type="text" placeholder="搜尋口味或食材..."
+                            class="w-full pl-10 pr-3.5 py-2 text-sm bg-gray-50 border border-gray-200 rounded-full focus:outline-none focus:border-[#EE2A7B]" />
+                    </div>
+                </div>
+
+                <!-- 口味清單網格 -->
+                <div id="flavor-grid"
+                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-h-[640px] overflow-y-auto pr-1">
+                    <!-- JS 動態生成口味卡片 -->
+                </div>
+
+                <!-- 加入購物車操作列 -->
+                <div class="mt-6 pt-5 border-t border-pink-100 flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <div class="text-sm text-gray-600 font-medium">目前單品小計</div>
+                        <div class="flex items-baseline gap-2.5">
+                            <span id="current-item-price" class="text-3xl font-black text-[#EE2A7B]">$150</span>
+                            <span id="current-item-breakdown"
+                                class="text-xs sm:text-sm font-bold bg-pink-100 text-[#EE2A7B] px-2.5 py-0.5 rounded-md hidden"></span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-3.5">
+                        <!-- 數量調整 -->
+                        <div class="flex items-center border border-gray-200 rounded-2xl bg-gray-50 px-2.5 py-1.5">
+                            <button onclick="changeDraftQty(-1)"
+                                class="w-8 h-8 rounded-xl hover:bg-white flex items-center justify-center font-bold text-lg text-gray-700">-</button>
+                            <span id="draft-qty" class="w-9 text-center font-extrabold text-base">1</span>
+                            <button onclick="changeDraftQty(1)"
+                                class="w-8 h-8 rounded-xl hover:bg-white flex items-center justify-center font-bold text-lg text-gray-700">+</button>
+                        </div>
+
+                        <button id="add-to-cart-btn" onclick="addToCart()" disabled
+                            class="px-6 py-3.5 rounded-2xl font-extrabold text-base text-white bg-gray-300 cursor-not-allowed transition flex items-center gap-2 shadow-sm">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                            <span id="add-btn-text">請先選滿 3 球口味</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 右側：購物車、外帶保冷與台灣在地結帳 (佔 4 欄) -->
+        <div class="lg:col-span-4">
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-sm border border-pink-100 sticky top-28 space-y-5">
+                <div class="flex items-center justify-between border-b border-pink-100 pb-3.5">
+                    <div class="flex items-center gap-2.5">
+                        <i data-lucide="shopping-cart" class="w-5 h-5 text-[#EE2A7B]"></i>
+                        <h2 class="text-xl font-extrabold text-gray-800">我的點餐明細</h2>
+                    </div>
+                    <span id="cart-count-badge"
+                        class="text-sm font-bold bg-pink-100 text-[#EE2A7B] px-3 py-0.5 rounded-full">0 件</span>
+                </div>
+
+                <!-- 購物車列表 -->
+                <div id="cart-items-list" class="space-y-3.5 max-h-72 overflow-y-auto pr-1">
+                    <div class="text-center py-8 text-gray-400 text-base">
+                        購物車還是空的喔！<br>快從左側挑選喜歡的冰淇淋吧 🍨
+                    </div>
+                </div>
+
+                <!-- 台灣在地化設定：外帶保冷路程 -->
+                <div class="border-t border-pink-100 pt-4 space-y-2.5">
+                    <label class="text-sm font-extrabold text-gray-700 flex items-center gap-1.5">
+                        <i data-lucide="snowflake" class="w-4 h-4 text-sky-500 shrink-0"></i>
+                        外帶保冷需求（大巨蛋館內／外帶路程）
+                    </label>
+                    <select id="cooling-option" onchange="renderCart()"
+                        class="w-full text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 font-medium focus:outline-none focus:border-[#EE2A7B]">
+                        <option value="0">現場立即享用 / 大巨蛋館內食用（無需保冷）+$0</option>
+                        <option value="0_ICE">外帶 15 分鐘內（免費附贈保冷劑）+$0</option>
+                        <option value="15">外帶 30 分鐘內（加購保冷劑組）+$15</option>
+                        <option value="45">外帶 1 小時內（品牌保冷袋＋保冷劑）+$45</option>
+                    </select>
+                </div>
+
+                <!-- 台灣支付方式與電子發票載具 -->
+                <div class="border-t border-pink-100 pt-4 space-y-3.5">
+                    <div>
+                        <span class="text-sm font-extrabold text-gray-700 block mb-2">付款方式</span>
+                        <div class="grid grid-cols-3 gap-2 text-sm">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="LINE Pay" checked class="peer sr-only">
+                                <div
+                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#06C755] peer-checked:bg-emerald-50 peer-checked:text-[#06C755] font-bold transition">
+                                    LINE Pay
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="街口支付" class="peer sr-only">
+                                <div
+                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#E60012] peer-checked:bg-red-50 peer-checked:text-[#E60012] font-bold transition">
+                                    街口支付
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="信用卡 / Apple Pay" class="peer sr-only">
+                                <div
+                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#0054A6] peer-checked:bg-blue-50 peer-checked:text-[#0054A6] font-bold transition">
+                                    信用卡/感應
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="carrier-input"
+                            class="text-sm font-extrabold text-gray-700 block mb-1.5">電子發票手機條碼載具（選填）</label>
+                        <input id="carrier-input" type="text" maxlength="8" placeholder="例如：/AB12345（未填則開立紙本電子發票）"
+                            class="w-full text-sm bg-gray-50 border border-gray-200 rounded-xl px-3.5 py-2.5 uppercase focus:outline-none focus:border-[#EE2A7B]" />
+                    </div>
+                </div>
+
+                <!-- 金額總計與結帳按鈕 -->
+                <div class="border-t border-pink-100 pt-4 space-y-2.5">
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>商品小計</span>
+                        <span id="summary-subtotal">$0</span>
+                    </div>
+                    <div class="flex justify-between text-sm text-gray-600">
+                        <span>外帶保冷配件</span>
+                        <span id="summary-cooling">$0</span>
+                    </div>
+                    <div class="flex justify-between items-baseline pt-2.5 border-t border-dashed border-gray-200">
+                        <span class="text-base font-extrabold text-gray-800">應付總金額</span>
+                        <span id="summary-total" class="text-3xl font-black text-[#EE2A7B]">$0</span>
+                    </div>
+
+                    <button id="checkout-btn" onclick="submitOrder()" disabled
+                        class="w-full mt-2 py-4 rounded-2xl font-extrabold text-base text-white bg-gray-300 cursor-not-allowed transition shadow-md flex items-center justify-center gap-2">
+                        <span>送出大巨蛋 B2 店訂單</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 頁尾：官方網站連結與門市資訊 -->
+    <footer class="bg-white border-t border-pink-100 mt-8">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-wrap items-center justify-between gap-3 text-sm text-gray-600">
+            <div>
+                <strong class="text-gray-800">31冰淇淋｜台北大巨蛋 B2 店</strong>（日～四 11:00～21:30｜五、六 11:00～22:00）・實際門市供應依現場為準。
+            </div>
+            <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 font-bold text-[#0054A6] hover:text-[#EE2A7B] transition">
+                <span>查看 Baskin-Robbins 31 冰淇淋台灣官方網站完整口味介紹</span>
+                <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- 口味完整介紹 Modal -->
+    <div id="flavor-detail-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4"
+        onclick="closeFlavorModal(event)">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl border-2 border-pink-100"
+            onclick="event.stopPropagation()">
+            <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-4">
+                    <div id="detail-scoop" class="w-16 h-16 rounded-full scoop-ball shrink-0"></div>
+                    <div>
+                        <span id="detail-tag"
+                            class="inline-block text-xs font-bold px-3 py-0.5 rounded-full bg-pink-100 text-[#EE2A7B]">標籤</span>
+                        <h3 id="detail-name" class="text-2xl font-black text-gray-800 mt-1">口味名稱</h3>
+                    </div>
+                </div>
+                <button onclick="hideFlavorModal()" class="text-gray-400 hover:text-gray-700 p-1">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="bg-pink-50/60 rounded-2xl p-4 space-y-3 text-sm text-gray-700 leading-relaxed">
+                <div>
+                    <span class="font-extrabold text-[#0054A6]">風味與口感介紹：</span>
+                    <p id="detail-full-desc" class="mt-1 text-gray-700"></p>
+                </div>
+                <div class="pt-2.5 border-t border-pink-100">
+                    <span class="font-extrabold text-[#0054A6]">口感與基底亮點：</span>
+                    <p id="detail-texture" class="mt-0.5 text-gray-600"></p>
+                </div>
+                <div>
+                    <span class="font-extrabold text-[#0054A6]">常見過敏原／成分提醒：</span>
+                    <p id="detail-allergen" class="mt-0.5 text-gray-600"></p>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button id="detail-select-btn"
+                    class="flex-1 py-3 px-4 rounded-2xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-extrabold text-sm transition">
+                    加入目前球位
+                </button>
+                <a href="https://br31.tw/collections/icecream" target="_blank" rel="noopener noreferrer"
+                    class="flex-1 py-3 px-4 rounded-2xl bg-blue-50 hover:bg-blue-100 text-[#0054A6] font-extrabold text-sm transition flex items-center justify-center gap-1.5 border border-blue-200">
+                    <span>前往 31 台灣官網</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- 結帳成功取餐號碼牌 Modal -->
+    <div id="order-modal"
+        class="fixed inset-0 bg-black/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border-2 border-pink-100">
+            <div
+                class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                <i data-lucide="check-circle-2" class="w-10 h-10"></i>
+            </div>
+            <div>
+                <span class="text-sm font-bold px-3.5 py-1 rounded-full bg-pink-100 text-[#EE2A7B]">台北大巨蛋 B2
+                    店｜付款成功</span>
+                <h3 class="text-2xl font-black text-gray-800 mt-2">訂單已傳送至門市吧檯！</h3>
+                <p class="text-sm text-gray-600 mt-1">請憑下方取餐編號至櫃檯旁「線上取餐區」領取</p>
+            </div>
+
+            <div class="bg-gradient-to-br from-[#0054A6] to-[#003B75] text-white rounded-2xl p-5 shadow-inner">
+                <div class="text-sm opacity-85">取餐號碼牌</div>
+                <div id="modal-order-number" class="text-4xl font-black tracking-wider my-1">DOME-031</div>
+                <div id="modal-order-meta" class="text-sm opacity-95 mt-2">LINE Pay 已付款</div>
+            </div>
+
+            <div id="modal-order-summary"
+                class="text-left bg-gray-50 rounded-2xl p-4 text-sm text-gray-700 space-y-2 max-h-44 overflow-y-auto">
+                <!-- 訂單明細摘要 -->
+            </div>
+
+            <button onclick="closeOrderModal()"
+                class="w-full py-3.5 rounded-2xl bg-[#EE2A7B] hover:bg-[#d61f6b] text-white font-extrabold text-base transition">
+                完成並繼續點餐
+            </button>
+        </div>
+    </div>
+
+    <!-- 核心資料與互動邏輯腳本 -->
+    <script>
+        const OFFICIAL_MENU_URL = 'https://br31.tw/collections/icecream';
+        const EXTRA_SCOOP_PRICE = 25;
+        const BASE_TRIPLE_SCOOPS = 3;
+        const MAX_TOTAL_SCOOPS_DEFAULT = 6;
+        const MAX_TOTAL_SCOOPS_WAFFLE = 5;
+
+        // 1. 基礎規格與價格定義（精準對應台灣 31 冰淇淋定價）
+        const PRODUCTS = [
+            {id: 'KIDS_SINGLE', name: '兒童單球', price: 90, scoops: 1, allowSugarCone: true, badge: '輕巧首選'},
+            {id: 'REG_SINGLE', name: '標準單球', price: 110, scoops: 1, allowSugarCone: true, badge: '經典單球'},
+            {id: 'KIDS_DOUBLE', name: '兒童雙球', price: 140, scoops: 2, allowSugarCone: true, badge: '雙重享受'},
+            {id: 'TRIPLE_POP', name: '迷你三球', price: 150, scoops: 3, allowSugarCone: false, badge: '貪吃鬼節加球'},
+            {id: 'REG_DOUBLE', name: '標準雙球', price: 200, scoops: 2, allowSugarCone: true, badge: '人氣推薦'}
+        ];
+
+        // 2. 容器選項與加價規則
+        const CONTAINERS = [
+            {id: 'CUP', name: '紙杯', price: 0, type: 'cup', desc: '全規格適用'},
+            {id: 'SUGAR_CONE', name: '小甜筒', price: 0, type: 'sugar', desc: '單球 / 雙球適用'},
+            {id: 'WAFFLE_ORIG', name: '脆皮甜筒（原味）', price: 20, type: 'waffle', desc: '脆皮上限 5 球'},
+            {id: 'WAFFLE_COCOA', name: '脆皮甜筒（可可亞）', price: 20, type: 'waffle', desc: '脆皮上限 5 球'},
+            {id: 'WAFFLE_ORIG_CHOCO', name: '脆皮（原味＋巧克力淋醬）', price: 30, type: 'waffle', desc: '脆皮上限 5 球'},
+            {id: 'WAFFLE_COCOA_CHOCO', name: '脆皮（可可亞＋巧克力淋醬）', price: 30, type: 'waffle', desc: '脆皮上限 5 球'}
+        ];
+
+        // 3. 官方網站 br31.tw 完整 34 種冰淇淋口味清單
+        const FLAVORS = [
+            {
+                id: 1, name: '驚豔葡萄乾', category: 'MONTHLY', tag: 'NEW', color: '#8E44AD',
+                desc: '香濃葡萄風味基底拌入飽滿葡萄乾，果香與奶香層次分明。',
+                fullDesc: '將濃郁果香與滑順冰淇淋結合，搭配咬感十足的葡萄乾，每一口都能吃到果乾帶來的甜香與口感變化。',
+                texture: '滑順冰淇淋＋Q軟葡萄乾',
+                allergen: '乳製品（詳細成分與最新標示請見 31 台灣官網）'
+            },
+            {
+                id: 2, name: '檸檬蔓越莓起司蛋糕', category: 'MONTHLY', tag: 'NEW', color: '#F7DC6F',
+                desc: '清新檸檬酸香與蔓越莓微酸果韻，揉合濃郁起司蛋糕風味。',
+                fullDesc: '結合明亮柑橘檸檬香氣、酸甜蔓越莓風味與醇厚起司蛋糕口感，酸甜平衡、清爽不膩口。',
+                texture: '綿密乳霜＋起司蛋糕風味與酸甜果韻',
+                allergen: '乳製品、蛋、麩質穀物（依實際配方為準）'
+            },
+            {
+                id: 3, name: '動物森友會島嶼美味冰淇淋', category: 'MONTHLY', tag: 'NEW', color: '#58D68D',
+                desc: '充滿熱帶島嶼度假感的繽紛甜美風味，聯名限定人氣款。',
+                fullDesc: '以明亮活潑的島嶼水果與甜美奶香為靈感設計，色彩吸睛、風味輕快，適合想體驗聯名限定口味的顧客。',
+                texture: '滑順冰淇淋＋果香甜美層次',
+                allergen: '乳製品、水果成分（依實際配方為準）'
+            },
+            {
+                id: 4, name: '蘋果糖', category: 'MONTHLY', tag: '當月推薦', color: '#EC7063',
+                desc: '重現日式祭典蘋果糖的酸甜果香與清脆糖衣口感。',
+                fullDesc: '以清甜蘋果風味為主角，搭配帶有酥脆糖衣感的顆粒元素，酸甜討喜、充滿節慶趣味。',
+                texture: '清爽果味基底＋脆感糖粒',
+                allergen: '乳製品、糖衣成分（依實際配方為準）'
+            },
+            {
+                id: 5, name: '頂級巧克力', category: 'MONTHLY', tag: 'NEW', color: '#4A235A',
+                desc: '精選可可風味打造濃郁深沉巧克力口感，可可控必試。',
+                fullDesc: '強調可可本身的醇厚香氣與絲滑質地，尾韻帶有濃郁巧克力香，單吃或搭配脆皮甜筒都很對味。',
+                texture: '濃醇滑順巧克力基底',
+                allergen: '乳製品、大豆/可可成分（依實際配方為準）'
+            },
+            {
+                id: 6, name: '31派對', category: 'MONTHLY', tag: 'NEW', color: '#FF85A1',
+                desc: '色彩繽紛、歡樂感滿點的派對系口味，甜美香濃。',
+                fullDesc: '專為慶祝與歡聚打造的派對風味，融合柔和甜香與豐富視覺層次，是拍照與分享的熱門選擇。',
+                texture: '香甜綿密＋繽紛顆粒口感',
+                allergen: '乳製品、色素與糖粒成分（依實際配方為準）'
+            },
+            {
+                id: 7, name: '奇異果杏仁豆腐', category: 'SEASONAL', tag: '季節限定', color: '#A9DFBF',
+                desc: '酸甜奇異果搭配滑嫩杏仁豆腐口感，清爽又有特色。',
+                fullDesc: '以帶微酸果香的奇異果風味搭配柔和杏仁香氣與滑嫩口感，整體清爽順口，特別適合天氣熱時享用。',
+                texture: '冰涼果香＋滑嫩杏仁口感',
+                allergen: '乳製品、杏仁/堅果類（依實際配方為準）'
+            },
+            {
+                id: 8, name: '奇幻午夜', category: 'SEASONAL', tag: '季節限定', color: '#2C3E50',
+                desc: '深色神秘系外觀與跳躍口感交織，充滿驚喜感。',
+                fullDesc: '以深邃色系呈現午夜氛圍，融合濃郁基底與跳動口感，從視覺到味覺都很有記憶點。',
+                texture: '濃郁基底＋跳躍口感顆粒',
+                allergen: '乳製品、可可/糖粒成分（依實際配方為準）'
+            },
+            {
+                id: 9, name: '棉花糖', category: 'SEASONAL', tag: '季節限定', color: '#AED6F1',
+                desc: '粉嫩夢幻色調搭配綿甜棉花糖香氣，甜美療癒。',
+                fullDesc: '像棉花糖般輕柔甜美的風味設計，粉嫩外觀吸睛，深受喜歡甜美系與可愛視覺的顧客喜愛。',
+                texture: '輕柔綿密甜香口感',
+                allergen: '乳製品（依實際配方為準）'
+            },
+            {
+                id: 10, name: '31明星大集合', category: 'SEASONAL', tag: '季節限定', color: '#F5B7B1',
+                desc: '集結多款人氣元素於一球的豪華綜合口味。',
+                fullDesc: '將多款受歡迎的風味與口感元素集結在一起，不知道該挑哪一種口味時，選這款就能一次感受豐富變化。',
+                texture: '多層次綜合口感',
+                allergen: '乳製品及多種配料成分（依實際配方為準）'
+            },
+            {
+                id: 11, name: '檸檬雪酪', category: 'SEASONAL', tag: '季節限定', color: '#FCF3CF',
+                desc: '明亮酸香的檸檬雪酪，冰涼爽口、非常解膩。',
+                fullDesc: '主打清新檸檬酸香的雪酪口感，質地清爽冰涼，非常適合作為雙球搭配中的清爽平衡球。',
+                texture: '細緻冰爽雪酪口感',
+                allergen: '柑橘/檸檬成分（依實際配方為準）'
+            },
+            {
+                id: 12, name: '博根地櫻桃', category: 'SEASONAL', tag: '季節限定', color: '#922B21',
+                desc: '深紅櫻桃果韻香濃，果甜與奶香交融出成熟風味。',
+                fullDesc: '帶有深色櫻桃特有的濃郁果香與微酸甜韻，搭配柔滑奶香，口感豐富且具辨識度。',
+                texture: '滑順奶香＋櫻桃果韻',
+                allergen: '乳製品、櫻桃果實成分（依實際配方為準）'
+            },
+            {
+                id: 13, name: '頂級哈密瓜', category: 'SEASONAL', tag: '季節限定', color: '#F8C471',
+                desc: '香甜濃郁的哈密瓜風味，果香飽滿、甜而不膩。',
+                fullDesc: '呈現成熟哈密瓜般的香甜果氣，入口就能感受到濃郁瓜香與滑順冰涼口感，是季節限定人氣款。',
+                texture: '香甜滑順哈密瓜風味',
+                allergen: '乳製品、瓜果成分（依實際配方為準）'
+            },
+            {
+                id: 14, name: '特製核果', category: 'SEASONAL', tag: '季節限定', color: '#D7BDE2',
+                desc: '多種堅果香氣與酥脆口感交織，香氣濃郁迷人。',
+                fullDesc: '將烘烤堅果的香氣融入滑順冰淇淋中，每一口都能吃到堅果顆粒的脆度與迷人堅果香。',
+                texture: '綿密冰底＋酥脆堅果顆粒',
+                allergen: '乳製品、堅果類（依實際配方為準）'
+            },
+            {
+                id: 15, name: '香蕉草莓', category: 'SEASONAL', tag: '季節限定', color: '#FADBD8',
+                desc: '香甜香蕉與酸甜草莓的經典果香組合，柔和順口。',
+                fullDesc: '香蕉的溫潤甜香搭配草莓的明亮果酸，兩者比例協調，是一吃就很有熟悉感與幸福感的果香口味。',
+                texture: '滑順果泥感冰淇淋',
+                allergen: '乳製品、香蕉/草莓成分（依實際配方為準）'
+            },
+            {
+                id: 16, name: '香橙雪寶', category: 'SEASONAL', tag: '季節限定', color: '#F39C12',
+                desc: '清新柳橙果香雪寶，酸甜明亮、生津止渴。',
+                fullDesc: '以香甜柳橙風味為主軸，清爽的冰涼口感能迅速帶來活力，搭配濃郁口味一起吃也很合適。',
+                texture: '清爽冰涼雪寶口感',
+                allergen: '柑橘/柳橙成分（依實際配方為準）'
+            },
+            {
+                id: 17, name: '大納言紅豆', category: 'SEASONAL', tag: '季節限定', color: '#78281F',
+                desc: '蜜香紅豆搭配溫潤乳香，展現日式和風甜品韻味。',
+                fullDesc: '將飽滿紅豆的甜香與柔和奶香結合，口感溫潤紮實，喜歡紅豆甜品或茶香搭配的人會很喜歡。',
+                texture: '綿密冰底＋飽滿紅豆口感',
+                allergen: '乳製品、豆類成分（依實際配方為準）'
+            },
+            {
+                id: 18, name: '跳跳糖', category: 'CLASSIC', tag: '人氣No.1', color: '#76D7C4',
+                desc: '薄荷與白巧克力基底加上跳跳糖，在口中劈啪作響超有趣。',
+                fullDesc: '31 冰淇淋最具代表性的超人氣口味之一！清爽薄荷與白巧克力甜香，搭配會在舌尖跳動的跳跳糖，好玩又好吃。',
+                texture: '滑順冰底＋跳跳糖劈啪顆粒',
+                allergen: '乳製品、糖粒成分（依實際配方為準）'
+            },
+            {
+                id: 19, name: '戀愛秘方31', category: 'CLASSIC', tag: '經典人氣', color: '#F1948A',
+                desc: '覆盆子與白巧克力搭配覆盆子夾心巧克力，酸甜浪漫。',
+                fullDesc: '以酸甜覆盆子與白巧克力為基底，混入巧克力與果醬夾心元素，酸甜交織、層次豐富，是常年高人氣口味。',
+                texture: '綿密雙色基底＋夾心巧克力塊',
+                allergen: '乳製品、可可/覆盆子成分（依實際配方為準）'
+            },
+            {
+                id: 20, name: '薄荷巧克力', category: 'CLASSIC', tag: '經典人氣', color: '#73C6B6',
+                desc: '沁涼薄荷搭配巧克力碎片，清爽與濃郁兼具的經典款。',
+                fullDesc: '清涼薄荷香氣帶來痛快涼感，穿插酥脆巧克力碎片增添口感對比，是薄荷控必點的經典代表。',
+                texture: '沁涼薄荷冰＋巧克力碎片',
+                allergen: '乳製品、可可成分（依實際配方為準）'
+            },
+            {
+                id: 21, name: '諾基大道', category: 'CLASSIC', tag: '經典', color: '#5D4037',
+                desc: '濃郁巧克力基底結合棉花糖與堅果口感，豐富飽滿。',
+                fullDesc: '以濃醇巧克力為底，加入柔軟棉花糖與堅果元素，甜香與口感層次都很充足，適合喜歡重口味甜點的人。',
+                texture: '濃郁巧克力＋棉花糖與堅果',
+                allergen: '乳製品、堅果類、可可成分（依實際配方為準）'
+            },
+            {
+                id: 22, name: '碎巧克力', category: 'CLASSIC', tag: '經典', color: '#8D6E63',
+                desc: '香草奶香搭配滿滿巧克力碎粒，簡單純粹的經典美味。',
+                fullDesc: '柔和香草冰淇淋拌入細碎巧克力片，甜度與口感都相當平衡，大人小孩都能輕鬆接受。',
+                texture: '香草奶香＋細碎巧克力',
+                allergen: '乳製品、可可成分（依實際配方為準）'
+            },
+            {
+                id: 23, name: '虹彩雪酪', category: 'CLASSIC', tag: '經典', color: '#F7CAC9',
+                desc: '多色果香雪酪組合，酸甜清爽、色彩明亮活潑。',
+                fullDesc: '集結多種水果酸甜風味的雪酪款，色澤明亮、口感清爽，在吃濃郁口味之間搭配一球非常合適。',
+                texture: '清爽果香雪酪口感',
+                allergen: '水果成分（依實際配方為準）'
+            },
+            {
+                id: 24, name: '巧克力脆片', category: 'CLASSIC', tag: '經典', color: '#6E2C00',
+                desc: '雙倍巧克力風味加上酥脆餅乾碎片，可可香濃郁。',
+                fullDesc: '將濃郁巧克力與酥脆餅乾碎粒結合，口感脆中帶滑，巧克力愛好者不可錯過的經典選擇。',
+                texture: '濃郁巧克力＋酥脆餅乾碎',
+                allergen: '乳製品、麩質穀物、可可成分（依實際配方為準）'
+            },
+            {
+                id: 25, name: '蘭姆葡萄乾', category: 'CLASSIC', tag: '經典', color: '#EBDEF0',
+                desc: '香醇風味搭配葡萄乾，經典成熟的大人系口味。',
+                fullDesc: '帶有迷人酒香風味與葡萄乾果甜，口感溫潤醇厚，是許多老饕回訪率很高的經典口味。',
+                texture: '滑順奶香＋葡萄乾口感',
+                allergen: '乳製品、葡萄乾/香料成分（依實際配方為準）'
+            },
+            {
+                id: 26, name: '焦糖彩帶', category: 'CLASSIC', tag: '經典', color: '#D4AC0D',
+                desc: '香草冰淇淋淋上香濃焦糖醬，甜香滑順超百搭。',
+                fullDesc: '柔和香草基底搭配金黃焦糖醬紋理，焦糖的微甜焦香讓整體風味更立體，單吃或配甜筒都很讚。',
+                texture: '香草基底＋濃稠焦糖醬',
+                allergen: '乳製品（依實際配方為準）'
+            },
+            {
+                id: 27, name: '草莓起司蛋糕', category: 'CLASSIC', tag: '經典人氣', color: '#F5CBA7',
+                desc: '起司蛋糕風味與草莓果香交織，濃郁中帶酸甜。',
+                fullDesc: '結合起司蛋糕的濃郁奶香與草莓的酸甜果香，口感豐富有層次，像在吃冰涼的草莓起司蛋糕。',
+                texture: '綿密乳霜＋蛋糕與果醬風味',
+                allergen: '乳製品、麩質穀物、草莓成分（依實際配方為準）'
+            },
+            {
+                id: 28, name: '香草', category: 'CLASSIC', tag: '經典', color: '#FEF9E7',
+                desc: '經典香草風味，奶香純淨柔和，百搭各類口味。',
+                fullDesc: '展現純粹香草香氣的經典口味，既能單獨品嚐奶香，也很適合拿來搭配其他濃郁或酸甜口味做平衡。',
+                texture: '細緻滑順經典奶香',
+                allergen: '乳製品（依實際配方為準）'
+            },
+            {
+                id: 29, name: '抹茶', category: 'CLASSIC', tag: '經典', color: '#52BE80',
+                desc: '茶香清雅回甘的抹茶口味，抹香與奶香融合剛好。',
+                fullDesc: '帶有迷人抹茶香氣與微雅茶韻，甜度適中、尾韻清爽，無論單點或搭配紅豆、香草都很契合。',
+                texture: '滑順茶香冰淇淋',
+                allergen: '乳製品、抹茶成分（依實際配方為準）'
+            },
+            {
+                id: 30, name: 'JAMOCA 咖啡', category: 'CLASSIC', tag: '經典', color: '#A04000',
+                desc: '醇厚咖啡香氣融入冰淇淋，香濃順口、大人味首選。',
+                fullDesc: '以咖啡風味為核心，保留咖啡的烘焙香氣與微苦回甘，搭配滑順冰底，喜歡咖啡的人一定會愛上。',
+                texture: '滑順咖啡香冰淇淋',
+                allergen: '乳製品、咖啡成分（依實際配方為準）'
+            },
+            {
+                id: 31, name: 'JAMOCA 杏仁富滋', category: 'CLASSIC', tag: '經典', color: '#7E5109',
+                desc: '咖啡冰淇淋加上巧克力醬與杏仁，濃郁多層次。',
+                fullDesc: '在香濃咖啡基底中加入滑順巧克力醬與杏仁元素，咖啡、可可與堅果香氣交疊，口感非常豐富。',
+                texture: '咖啡冰底＋巧克力醬與杏仁',
+                allergen: '乳製品、堅果類、可可成分（依實際配方為準）'
+            },
+            {
+                id: 32, name: '夾心餅乾', category: 'CLASSIC', tag: '經典人氣', color: '#D5D8DC',
+                desc: '香草冰淇淋混入可可夾心餅乾碎，口感香脆超受歡迎。',
+                fullDesc: '柔和香草冰淇淋搭配深色可可夾心餅乾碎粒，黑白對比吸睛，餅乾吸飽冰涼奶香後口感更是迷人。',
+                texture: '香草冰底＋可可餅乾碎',
+                allergen: '乳製品、麩質穀物、可可成分（依實際配方為準）'
+            },
+            {
+                id: 33, name: '巧克力', category: 'CLASSIC', tag: '經典', color: '#4E342E',
+                desc: '經典美式巧克力口味，濃郁滑順、可可香氣十足。',
+                fullDesc: '最經典的巧克力冰淇淋，口感濃郁香醇，適合想直接享受純粹巧克力美味的顧客。',
+                texture: '濃醇滑順巧克力口感',
+                allergen: '乳製品、可可成分（依實際配方為準）'
+            },
+            {
+                id: 34, name: '十足草莓', category: 'CLASSIC', tag: '經典', color: '#EC7063',
+                desc: '酸甜草莓果香濃郁，充滿果感與清爽甜味。',
+                fullDesc: '主打草莓果香與酸甜口感，色澤粉嫩討喜，喜歡水果風味或酸甜口感的顧客非常推薦。',
+                texture: '清爽酸甜草莓口感',
+                allergen: '乳製品、草莓成分（依實際配方為準）'
+            }
+        ];
+
+        // 4. 應用程式狀態（預設啟用小貪吃鬼節與迷你三球方便直接測試）
+        let state = {
+            selectedProductId: 'TRIPLE_POP',
+            selectedContainerId: 'CUP',
+            extraScoops: 0,
+            selectedFlavors: [],
+            draftQty: 1,
+            activeCategory: 'ALL',
+            searchQuery: '',
+            activePromo: 'GLUTTON_FEST',
+            cart: []
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderContainers();
+            renderGluttonControls();
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+            lucide.createIcons();
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.cat-btn').forEach(b => {
+                        b.classList.remove('bg-[#EE2A7B]', 'text-white');
+                        b.classList.add('bg-gray-100', 'text-gray-700');
+                    });
+                    e.target.classList.remove('bg-gray-100', 'text-gray-700');
+                    e.target.classList.add('bg-[#EE2A7B]', 'text-white');
+                    state.activeCategory = e.target.dataset.cat;
+                    renderFlavors();
+                });
+            });
+
+            document.getElementById('flavor-search').addEventListener('input', (e) => {
+                state.searchQuery = e.target.value.trim();
+                renderFlavors();
+            });
+
+            document.getElementById('promo-selector').addEventListener('change', (e) => {
+                state.activePromo = e.target.value;
+                if (state.activePromo !== 'GLUTTON_FEST') {
+                    state.extraScoops = 0;
+                }
+                enforceScoopCap();
+                updatePromoBanner();
+                renderGluttonControls();
+                renderScoopSlots();
+                renderFlavors();
+                updateDraftPricing();
+                renderCart();
+            });
+        });
+
+        function getCurrentProduct() {
+            return PRODUCTS.find(p => p.id === state.selectedProductId);
+        }
+
+        function getCurrentContainer() {
+            return CONTAINERS.find(c => c.id === state.selectedContainerId);
+        }
+
+        function isGluttonActive() {
+            return state.activePromo === 'GLUTTON_FEST' && state.selectedProductId === 'TRIPLE_POP';
+        }
+
+        function getMaxScoopsForCurrentSelection() {
+            const prod = getCurrentProduct();
+            const cont = getCurrentContainer();
+            if (!isGluttonActive()) return prod.scoops;
+            return cont.type === 'waffle' ? MAX_TOTAL_SCOOPS_WAFFLE : MAX_TOTAL_SCOOPS_DEFAULT;
+        }
+
+        function getTargetScoopCount() {
+            const prod = getCurrentProduct();
+            if (!isGluttonActive()) return prod.scoops;
+            const maxAllowed = getMaxScoopsForCurrentSelection();
+            const validExtra = Math.min(state.extraScoops, Math.max(0, maxAllowed - BASE_TRIPLE_SCOOPS));
+            return BASE_TRIPLE_SCOOPS + validExtra;
+        }
+
+        function enforceScoopCap() {
+            const maxAllowed = getMaxScoopsForCurrentSelection();
+            if (isGluttonActive()) {
+                state.extraScoops = Math.min(state.extraScoops, Math.max(0, maxAllowed - BASE_TRIPLE_SCOOPS));
+            } else {
+                state.extraScoops = 0;
+            }
+            const target = getTargetScoopCount();
+            if (state.selectedFlavors.length > target) {
+                state.selectedFlavors = state.selectedFlavors.slice(0, target);
+            }
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('size-grid');
+            container.innerHTML = PRODUCTS.map(prod => {
+                const isSelected = prod.id === state.selectedProductId;
+                const scoopLabel = (prod.id === 'TRIPLE_POP' && state.activePromo === 'GLUTTON_FEST')
+                    ? '3 球起（可加購）'
+                    : `任選 ${prod.scoops} 球`;
+                return `
+          <button onclick="selectProduct('${prod.id}')"
+            class="text-left p-4 rounded-2xl border-2 transition relative flex flex-col justify-between ${isSelected
+                        ? 'border-[#EE2A7B] bg-pink-50/70 shadow-sm'
+                        : 'border-gray-100 bg-white hover:border-pink-200'
+                    }">
+            <div>
+              <span class="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full mb-2 ${isSelected ? 'bg-[#EE2A7B] text-white' : 'bg-gray-100 text-gray-600'
+                    }">${prod.badge}</span>
+              <div class="font-extrabold text-base text-gray-800">${prod.name}</div>
+              <div class="text-sm text-gray-500 mt-0.5">${scoopLabel}</div>
+            </div>
+            <div class="mt-3 text-xl font-black ${isSelected ? 'text-[#EE2A7B]' : 'text-[#0054A6]'}">
+              $${prod.price}
+            </div>
+          </button>
+        `;
+            }).join('');
+        }
+
+        function selectProduct(productId) {
+            state.selectedProductId = productId;
+            const prod = getCurrentProduct();
+
+            if (!prod.allowSugarCone && state.selectedContainerId === 'SUGAR_CONE') {
+                state.selectedContainerId = 'CUP';
+            }
+
+            enforceScoopCap();
+            renderProducts();
+            renderContainers();
+            renderGluttonControls();
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+            lucide.createIcons();
+        }
+
+        function renderContainers() {
+            const container = document.getElementById('container-grid');
+            const prod = getCurrentProduct();
+
+            container.innerHTML = CONTAINERS.map(cont => {
+                const isDisabled = (cont.id === 'SUGAR_CONE' && !prod.allowSugarCone);
+                const isSelected = cont.id === state.selectedContainerId;
+
+                return `
+          <button onclick="${isDisabled ? '' : `selectContainer('${cont.id}')`}"
+            ${isDisabled ? 'disabled' : ''}
+            class="text-left p-4 rounded-2xl border-2 transition flex flex-col justify-between ${isDisabled
+                        ? 'border-gray-100 bg-gray-100/80 opacity-50 cursor-not-allowed'
+                        : isSelected
+                            ? 'border-[#0054A6] bg-blue-50/60 shadow-sm'
+                            : 'border-gray-100 bg-white hover:border-blue-200'
+                    }">
+            <div class="flex items-start justify-between gap-2">
+              <span class="font-extrabold text-sm sm:text-base text-gray-800">${cont.name}</span>
+              <span class="shrink-0 text-sm font-black ${cont.price === 0 ? 'text-emerald-600' : 'text-[#EE2A7B]'
+                    }">
+                ${cont.price === 0 ? '免費' : `+$${cont.price}`}
+              </span>
+            </div>
+            <div class="text-xs sm:text-sm text-gray-500 mt-1.5">
+              ${isDisabled ? '⚠️ 迷你三球不適用小甜筒' : cont.desc}
+            </div>
+          </button>
+        `;
+            }).join('');
+        }
+
+        function selectContainer(containerId) {
+            state.selectedContainerId = containerId;
+            enforceScoopCap();
+            renderContainers();
+            renderGluttonControls();
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+        }
+
+        function renderGluttonControls() {
+            const box = document.getElementById('glutton-extra-box');
+            if (!isGluttonActive()) {
+                box.classList.add('hidden');
+                return;
+            }
+            box.classList.remove('hidden');
+
+            const cont = getCurrentContainer();
+            const maxScoops = getMaxScoopsForCurrentSelection();
+            const maxExtra = maxScoops - BASE_TRIPLE_SCOOPS;
+
+            document.getElementById('extra-scoops-count').textContent = `+${state.extraScoops} 球（共 ${BASE_TRIPLE_SCOOPS + state.extraScoops} 球）`;
+            document.getElementById('glutton-limit-text').textContent = cont.type === 'waffle'
+                ? `目前選擇「脆皮」，活動期間最多可裝到 ${MAX_TOTAL_SCOOPS_WAFFLE} 球（可再加購 ${maxExtra} 球，每球 +$25）`
+                : `目前選擇「${cont.name}」，最多可加購至 ${MAX_TOTAL_SCOOPS_DEFAULT} 球（每球 +$25；若改選脆皮最多 ${MAX_TOTAL_SCOOPS_WAFFLE} 球）`;
+
+            const addBtn = document.getElementById('add-extra-scoop-btn');
+            const canAddMore = state.extraScoops < maxExtra;
+            addBtn.disabled = !canAddMore;
+            addBtn.classList.toggle('opacity-40', !canAddMore);
+            addBtn.classList.toggle('cursor-not-allowed', !canAddMore);
+        }
+
+        function changeExtraScoops(delta) {
+            if (!isGluttonActive()) return;
+            const maxScoops = getMaxScoopsForCurrentSelection();
+            const maxExtra = maxScoops - BASE_TRIPLE_SCOOPS;
+            state.extraScoops = Math.min(maxExtra, Math.max(0, state.extraScoops + delta));
+
+            const target = getTargetScoopCount();
+            if (state.selectedFlavors.length > target) {
+                state.selectedFlavors = state.selectedFlavors.slice(0, target);
+            }
+
+            renderGluttonControls();
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+        }
+
+        function renderScoopSlots() {
+            const targetScoops = getTargetScoopCount();
+            const slotsContainer = document.getElementById('scoop-slots-container');
+            const counter = document.getElementById('slot-counter');
+            const addBtn = document.getElementById('add-to-cart-btn');
+            const addBtnText = document.getElementById('add-btn-text');
+
+            counter.textContent = `已選 ${state.selectedFlavors.length} / ${targetScoops} 球`;
+
+            let html = '';
+            for (let i = 0; i < targetScoops; i++) {
+                const flavor = state.selectedFlavors[i];
+                const layerLabel = i === 0 ? '下層第 1 球' : `第 ${i + 1} 球`;
+
+                if (flavor) {
+                    html += `
+            <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-2xl border border-pink-200 shadow-xs">
+              <div class="w-9 h-9 rounded-full scoop-ball shrink-0" style="background-color: ${flavor.color};"></div>
+              <div>
+                <div class="text-xs text-gray-500 font-bold">${layerLabel}</div>
+                <div class="text-sm font-extrabold text-gray-800">${flavor.name}</div>
+              </div>
+              <button onclick="removeFlavorAt(${i})" class="ml-1 text-gray-400 hover:text-red-500" title="移除此球">
+                <i data-lucide="x-circle" class="w-5 h-5"></i>
+              </button>
+            </div>
+          `;
+                } else {
+                    html += `
+            <div class="flex items-center gap-3 bg-white/60 px-4 py-2.5 rounded-2xl border-2 border-dashed border-pink-200">
+              <div class="w-9 h-9 rounded-full bg-pink-100/70 flex items-center justify-center text-pink-500 text-sm font-bold">?</div>
+              <div>
+                <div class="text-xs text-gray-500 font-bold">${layerLabel}</div>
+                <div class="text-sm text-gray-500">請從下方點選口味</div>
+              </div>
+            </div>
+          `;
+                }
+            }
+            slotsContainer.innerHTML = html;
+
+            const isComplete = state.selectedFlavors.length === targetScoops;
+            if (isComplete) {
+                addBtn.disabled = false;
+                addBtn.classList.remove('bg-gray-300', 'cursor-not-allowed');
+                addBtn.classList.add('bg-[#EE2A7B]', 'hover:bg-[#d61f6b]');
+                addBtnText.textContent = '加入購物車';
+            } else {
+                addBtn.disabled = true;
+                addBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+                addBtn.classList.remove('bg-[#EE2A7B]', 'hover:bg-[#d61f6b]');
+                addBtnText.textContent = `還差 ${targetScoops - state.selectedFlavors.length} 球口味`;
+            }
+
+            lucide.createIcons();
+        }
+
+        function renderFlavors() {
+            const grid = document.getElementById('flavor-grid');
+            const filtered = FLAVORS.filter(f => {
+                const matchCat = state.activeCategory === 'ALL' || f.category === state.activeCategory;
+                const q = state.searchQuery.toLowerCase();
+                const matchSearch = !q ||
+                    f.name.toLowerCase().includes(q) ||
+                    f.desc.toLowerCase().includes(q) ||
+                    f.fullDesc.toLowerCase().includes(q) ||
+                    f.texture.toLowerCase().includes(q);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-8 text-gray-500 text-base">找不到符合「${state.searchQuery}」的口味喔！</div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(flavor => {
+                const selectedCount = state.selectedFlavors.filter(sf => sf.id === flavor.id).length;
+                return `
+          <div class="group text-left p-4 rounded-2xl border transition relative flex flex-col justify-between ${selectedCount > 0
+                        ? 'border-[#EE2A7B] bg-pink-50/50 shadow-xs'
+                        : 'border-gray-100 bg-white hover:border-pink-200 hover:shadow-xs'
+                    }">
+            <div onclick="pickFlavor(${flavor.id})" class="cursor-pointer">
+              <div class="flex items-center justify-between mb-2.5">
+                <div class="w-11 h-11 rounded-full scoop-ball" style="background-color: ${flavor.color};"></div>
+                ${selectedCount > 0
+                        ? `<span class="bg-[#EE2A7B] text-white text-xs font-black px-2.5 py-0.5 rounded-full">已選 ${selectedCount} 球</span>`
+                        : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${flavor.category === 'MONTHLY' ? 'bg-pink-100 text-[#EE2A7B]' :
+                            flavor.category === 'SEASONAL' ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-[#0054A6]'
+                        }">${flavor.tag}</span>`
+                    }
+              </div>
+              <div class="font-extrabold text-base text-gray-800 group-hover:text-[#EE2A7B] transition">${flavor.name}</div>
+              <p class="text-sm text-gray-600 mt-1.5 leading-relaxed">${flavor.desc}</p>
+              <p class="text-xs text-gray-500 mt-2">口感：${flavor.texture}</p>
+            </div>
+
+            <div class="mt-3.5 pt-2.5 border-t border-pink-50 flex items-center justify-between text-xs sm:text-sm">
+              <button type="button" onclick="openFlavorModal(${flavor.id})" class="font-bold text-[#0054A6] hover:text-[#EE2A7B] transition">
+                詳細介紹
+              </button>
+              <a href="${OFFICIAL_MENU_URL}" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-[#0054A6] inline-flex items-center gap-1 font-medium">
+                <span>官網</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function openFlavorModal(flavorId) {
+            const flavor = FLAVORS.find(f => f.id === flavorId);
+            if (!flavor) return;
+
+            document.getElementById('detail-scoop').style.backgroundColor = flavor.color;
+            document.getElementById('detail-tag').textContent = flavor.tag;
+            document.getElementById('detail-name').textContent = flavor.name;
+            document.getElementById('detail-full-desc').textContent = flavor.fullDesc;
+            document.getElementById('detail-texture').textContent = flavor.texture;
+            document.getElementById('detail-allergen').textContent = flavor.allergen;
+
+            const selectBtn = document.getElementById('detail-select-btn');
+            selectBtn.onclick = () => {
+                pickFlavor(flavor.id);
+                hideFlavorModal();
+            };
+
+            const modal = document.getElementById('flavor-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function hideFlavorModal() {
+            const modal = document.getElementById('flavor-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function closeFlavorModal(event) {
+            if (event.target.id === 'flavor-detail-modal') {
+                hideFlavorModal();
+            }
+        }
+
+        function pickFlavor(flavorId) {
+            const targetScoops = getTargetScoopCount();
+            const flavor = FLAVORS.find(f => f.id === flavorId);
+            if (!flavor) return;
+
+            if (state.selectedFlavors.length < targetScoops) {
+                state.selectedFlavors.push(flavor);
+            } else {
+                state.selectedFlavors[targetScoops - 1] = flavor;
+            }
+
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+        }
+
+        function removeFlavorAt(index) {
+            state.selectedFlavors.splice(index, 1);
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+        }
+
+        function clearSelectedFlavors() {
+            state.selectedFlavors = [];
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+        }
+
+        function changeDraftQty(delta) {
+            state.draftQty = Math.max(1, state.draftQty + delta);
+            document.getElementById('draft-qty').textContent = state.draftQty;
+            updateDraftPricing();
+        }
+
+        function calculateItemPricing(product, container, extraScoops, qty) {
+            const activeExtra = (state.activePromo === 'GLUTTON_FEST' && product.id === 'TRIPLE_POP') ? extraScoops : 0;
+            const extraCost = activeExtra * EXTRA_SCOOP_PRICE;
+            const unitTotal = product.price + extraCost + container.price;
+            const totalScoops = product.scoops + activeExtra;
+
+            let breakdownText = '';
+            if (activeExtra > 0) {
+                breakdownText = `小貪吃鬼節：含加購 ${activeExtra} 球 (+$${extraCost})`;
+            }
+
+            return {
+                totalScoops,
+                extraScoops: activeExtra,
+                unitTotal,
+                finalTotal: unitTotal * qty,
+                breakdownText
+            };
+        }
+
+        function updateDraftPricing() {
+            const prod = getCurrentProduct();
+            const cont = getCurrentContainer();
+            const activeExtra = isGluttonActive() ? state.extraScoops : 0;
+            const pricing = calculateItemPricing(prod, cont, activeExtra, state.draftQty);
+
+            document.getElementById('current-item-price').textContent = `$${pricing.finalTotal}`;
+            const breakdownEl = document.getElementById('current-item-breakdown');
+            if (pricing.breakdownText) {
+                breakdownEl.textContent = pricing.breakdownText;
+                breakdownEl.classList.remove('hidden');
+            } else {
+                breakdownEl.classList.add('hidden');
+            }
+        }
+
+        function updatePromoBanner() {
+            const banner = document.getElementById('promo-banner-text');
+            if (state.activePromo === 'GLUTTON_FEST') {
+                banner.textContent = '🎃 小貪吃鬼節（11.16～1.3）：迷你三球 $150，每多加 1 球 +$25（脆皮最多裝到 5 球）';
+            } else {
+                banner.textContent = '目前無套用特殊活動（常態原價計算）';
+            }
+        }
+
+        function addToCart() {
+            const prod = getCurrentProduct();
+            const cont = getCurrentContainer();
+            const targetScoops = getTargetScoopCount();
+            if (state.selectedFlavors.length !== targetScoops) return;
+
+            const activeExtra = isGluttonActive() ? state.extraScoops : 0;
+
+            state.cart.push({
+                uid: Date.now() + Math.random(),
+                product: prod,
+                container: cont,
+                extraScoops: activeExtra,
+                totalScoops: targetScoops,
+                flavors: [...state.selectedFlavors],
+                qty: state.draftQty
+            });
+
+            state.selectedFlavors = [];
+            state.draftQty = 1;
+            document.getElementById('draft-qty').textContent = '1';
+
+            renderScoopSlots();
+            renderFlavors();
+            updateDraftPricing();
+            renderCart();
+        }
+
+        function removeCartItem(uid) {
+            state.cart = state.cart.filter(item => item.uid !== uid);
+            renderCart();
+        }
+
+        function renderCart() {
+            const listEl = document.getElementById('cart-items-list');
+            const badgeEl = document.getElementById('cart-count-badge');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            badgeEl.textContent = `${totalQty} 件`;
+
+            if (state.cart.length === 0) {
+                listEl.innerHTML = `
+          <div class="text-center py-8 text-gray-400 text-base">
+            購物車還是空的喔！<br>快從左側挑選喜歡的冰淇淋吧 🍨
+          </div>`;
+                document.getElementById('summary-subtotal').textContent = '$0';
+                document.getElementById('summary-cooling').textContent = '$0';
+                document.getElementById('summary-total').textContent = '$0';
+                checkoutBtn.disabled = true;
+                checkoutBtn.classList.add('bg-gray-300', 'cursor-not-allowed');
+                checkoutBtn.classList.remove('bg-[#EE2A7B]', 'hover:bg-[#d61f6b]');
+                return;
+            }
+
+            let subtotal = 0;
+
+            listEl.innerHTML = state.cart.map(item => {
+                const pricing = calculateItemPricing(item.product, item.container, item.extraScoops || 0, item.qty);
+                subtotal += pricing.finalTotal;
+
+                const flavorNames = item.flavors.map(f => f.name).join(' ＋ ');
+                const scoopBadge = item.totalScoops > item.product.scoops
+                    ? ` <span class="text-[#EE2A7B] font-extrabold">(${item.totalScoops}球)</span>`
+                    : '';
+
+                return `
+          <div class="bg-pink-50/50 border border-pink-100 rounded-2xl p-3.5 relative">
+            <div class="flex justify-between items-start gap-2">
+              <div class="font-extrabold text-sm text-gray-800">
+                ${item.product.name}${scoopBadge} <span class="text-gray-600 font-medium">(${item.container.name})</span> × ${item.qty}
+              </div>
+              <button onclick="removeCartItem(${item.uid})" class="text-gray-400 hover:text-red-500">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <div class="text-xs sm:text-sm text-gray-600 mt-1 leading-snug">口味：${flavorNames}</div>
+            <div class="flex items-center justify-between mt-2">
+              ${item.extraScoops > 0
+                        ? `<span class="text-xs font-bold bg-pink-100 text-[#EE2A7B] px-2 py-0.5 rounded">小貪吃鬼節 +${item.extraScoops}球</span>`
+                        : `<span></span>`
+                    }
+              <div class="text-sm font-black text-[#EE2A7B]">$${pricing.finalTotal}</div>
+            </div>
+          </div>
+        `;
+            }).join('');
+
+            const coolingVal = document.getElementById('cooling-option').value;
+            const coolingFee = coolingVal === '15' ? 15 : coolingVal === '45' ? 45 : 0;
+            const grandTotal = subtotal + coolingFee;
+
+            document.getElementById('summary-subtotal').textContent = `$${subtotal}`;
+            document.getElementById('summary-cooling').textContent = `$${coolingFee}`;
+            document.getElementById('summary-total').textContent = `$${grandTotal}`;
+
+            checkoutBtn.disabled = false;
+            checkoutBtn.classList.remove('bg-gray-300', 'cursor-not-allowed');
+            checkoutBtn.classList.add('bg-[#EE2A7B]', 'hover:bg-[#d61f6b]');
+
+            lucide.createIcons();
+        }
+
+        function submitOrder() {
+            if (state.cart.length === 0) return;
+
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const carrier = document.getElementById('carrier-input').value.trim();
+            const totalText = document.getElementById('summary-total').textContent;
+            const randomNum = Math.floor(100 + Math.random() * 899);
+
+            document.getElementById('modal-order-number').textContent = `DOME-${randomNum}`;
+            document.getElementById('modal-order-meta').textContent =
+                `${paymentMethod} 已付款 (${totalText})${carrier ? `｜載具 ${carrier}` : '｜紙本電子發票'}`;
+
+            const summaryHtml = state.cart.map(item => {
+                const flavors = item.flavors.map((f, idx) => `第${idx + 1}球：${f.name}`).join('、');
+                const scoopInfo = item.totalScoops > item.product.scoops ? `（共 ${item.totalScoops} 球）` : '';
+                return `<div>• <strong>${item.product.name}${scoopInfo}（${item.container.name}）× ${item.qty}</strong><br><span class="text-gray-600 pl-2">${flavors}</span></div>`;
+            }).join('');
+
+            document.getElementById('modal-order-summary').innerHTML = summaryHtml;
+
+            const modal = document.getElementById('order-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeOrderModal() {
+            const modal = document.getElementById('order-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            state.cart = [];
+            renderCart();
+        }
+    </script>
+</body>
+
+</html>
