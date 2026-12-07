@@ -461,30 +461,30 @@
                     </select>
                 </div>
 
-                <!-- 台灣支付方式與電子發票載具 -->
+                <!-- 付款方式與電子發票載具 -->
                 <div class="border-t border-pink-100 pt-4 space-y-3.5">
                     <div>
                         <span class="text-sm font-extrabold text-gray-700 block mb-2">付款方式</span>
                         <div class="grid grid-cols-3 gap-2 text-sm">
                             <label class="cursor-pointer">
-                                <input type="radio" name="payment" value="LINE Pay" checked class="peer sr-only">
+                                <input type="radio" name="payment" value="現金" checked class="peer sr-only">
+                                <div
+                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-amber-600 peer-checked:bg-amber-50 peer-checked:text-amber-700 font-bold transition">
+                                    現金
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="payment" value="LINE Pay" class="peer sr-only">
                                 <div
                                     class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#06C755] peer-checked:bg-emerald-50 peer-checked:text-[#06C755] font-bold transition">
                                     LINE Pay
                                 </div>
                             </label>
                             <label class="cursor-pointer">
-                                <input type="radio" name="payment" value="街口支付" class="peer sr-only">
-                                <div
-                                    class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#E60012] peer-checked:bg-red-50 peer-checked:text-[#E60012] font-bold transition">
-                                    街口支付
-                                </div>
-                            </label>
-                            <label class="cursor-pointer">
-                                <input type="radio" name="payment" value="信用卡 / Apple Pay" class="peer sr-only">
+                                <input type="radio" name="payment" value="信用卡" class="peer sr-only">
                                 <div
                                     class="text-center py-2.5 px-1.5 rounded-xl border border-gray-200 peer-checked:border-[#0054A6] peer-checked:bg-blue-50 peer-checked:text-[#0054A6] font-bold transition">
-                                    信用卡/感應
+                                    信用卡
                                 </div>
                             </label>
                         </div>
@@ -601,15 +601,15 @@
             </div>
             <div>
                 <span class="text-sm font-bold px-3.5 py-1 rounded-full bg-pink-100 text-[#EE2A7B]">台北大巨蛋 B2
-                    店｜付款成功</span>
+                    店｜訂單成立</span>
                 <h3 class="text-2xl font-black text-gray-800 mt-2">訂單已傳送至門市吧檯！</h3>
-                <p class="text-sm text-gray-600 mt-1">請憑下方取餐編號至櫃檯旁「線上取餐區」領取</p>
+                <p class="text-sm text-gray-600 mt-1">請憑下方取餐編號至櫃檯旁「線上取餐區」結帳與領取</p>
             </div>
 
             <div class="bg-gradient-to-br from-[#0054A6] to-[#003B75] text-white rounded-2xl p-5 shadow-inner">
                 <div class="text-sm opacity-85">取餐號碼牌</div>
                 <div id="modal-order-number" class="text-4xl font-black tracking-wider my-1">DOME-031</div>
-                <div id="modal-order-meta" class="text-sm opacity-95 mt-2">LINE Pay 已付款</div>
+                <div id="modal-order-meta" class="text-sm opacity-95 mt-2">現金付款</div>
             </div>
 
             <div id="modal-order-summary"
@@ -1226,7 +1226,6 @@
             lucide.createIcons();
         }
 
-        // 渲染官網 7 款冰淇淋蛋糕
         function renderCakes() {
             const grid = document.getElementById('cake-grid');
             grid.innerHTML = CAKES.map(cake => {
@@ -1581,7 +1580,7 @@
 
             document.getElementById('modal-order-number').textContent = `DOME-${randomNum}`;
             document.getElementById('modal-order-meta').textContent =
-                `${paymentMethod} 已付款 (${totalText})${carrier ? `｜載具 ${carrier}` : '｜紙本電子發票'}`;
+                `${paymentMethod}付款 (${totalText})${carrier ? `｜載具 ${carrier}` : '｜紙本電子發票'}`;
 
             const itemsHtml = state.cart.map(item => {
                 if (item.itemType === 'CAKE') {
